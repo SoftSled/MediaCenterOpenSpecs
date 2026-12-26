@@ -8,7 +8,9 @@ spec: https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-rrsp2/12e
 specname: [MS-RRSP2]: Remote Rendering Server Protocol Version 2.0
 rev: revision 6.0, 1 June 2017
 ---
-Channel `splash`. It’s used when the extender reports the [capability](/protocols/ms-dspa.html#device-capabilities) `RUI`.
+Channel `splash`, **big-endian** throughout. It’s used when the extender reports the [capabilities](/protocols/ms-dspa.html#device-capabilities) `RUI` and `BIG` as true.
+
+> [!warn] `RUI` alone isn’t enough: remote rendering only works with `BIG` true as well. {obs}
 
 The host creates objects on the extender and sends them messages. An object belongs to a class, and the meaning of a message number depends on the class of the object that receives it. So a client has to remember the class of every object.
 
@@ -62,7 +64,7 @@ Each **message** starts with 12 bytes, and the fields in the tables below come a
 | 4 | `_msgid` | Signed |
 | 8 | `_idObjectSubject` | The object it’s for |
 
-The contents of messages are in the client’s byte order. The client chooses with the capability `BIG`, and hardware extenders are big-endian.
+The handshake and framing are always in network byte order. For the contents of messages the document says “client byte order”, as agreed through the capabilities (§2.2.4), which sounds as if a little-endian client could ask for its own. In practice `BIG` has to be true, so the contents are big-endian too {obs}. That includes text: class names are UTF-16 **big-endian**.
 
 ## Types
 

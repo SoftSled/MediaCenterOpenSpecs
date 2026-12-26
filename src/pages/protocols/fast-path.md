@@ -54,8 +54,6 @@ A u32 at offset 24. The user steps through these with the Zoom button or [[Ctrl+
 | 2 | Stretch top and bottom, cropping what doesn’t fit |
 | 3 | Dynamic: the sides are stretched more than the middle |
 
-> [!warn] SoftSled2’s decoder uses this table, but a comment in the same file has 1 and 2 the other way round. Check them against a real host before relying on them. The order 0, 1, 2, 3 as the user presses Zoom is certain.
-
 ## Types 5, 6 and 7: interface sounds
 
 The clicks and swooshes of the menus. The extender keeps each sound in a numbered slot, so the host sends it only once.

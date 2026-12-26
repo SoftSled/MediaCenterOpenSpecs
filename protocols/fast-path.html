@@ -58,7 +58,6 @@
 <tr><td>2</td><td>Stretch top and bottom, cropping what doesn’t fit</td></tr>
 <tr><td>3</td><td>Dynamic: the sides are stretched more than the middle</td></tr>
 </tbody></table></div>
-<aside class="callout c-warn"><p>SoftSled2’s decoder uses this table, but a comment in the same file has 1 and 2 the other way round. Check them against a real host before relying on them. The order 0, 1, 2, 3 as the user presses Zoom is certain.</p></aside>
 <h2 id="types-5-6-and-7-interface-sounds">Types 5, 6 and 7: interface sounds <a class="anchor" href="#types-5-6-and-7-interface-sounds" aria-label="Link to Types 5, 6 and 7: interface sounds">#</a></h2>
 <p>The clicks and swooshes of the menus. The extender keeps each sound in a numbered slot, so the host sends it only once.</p>
 <ol><li><strong>Type 6</strong> brings the sound. After the first 44 bytes the rest is PCM: 16 bits, <strong>big-endian</strong>, 44,100 Hz, stereo.</li><li><strong>Type 5</strong> follows. Its last byte, at offset 43, is the slot. If a type 6 came just before, store that sound in the slot and play it. If not, play what’s already in the slot.</li></ol>

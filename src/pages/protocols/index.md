@@ -54,7 +54,7 @@ An extender is a Remote Desktop client with extras. Media Center runs on the hos
 | `McxSess` | [MS-DSMN](/protocols/ms-dsmn.html) | Big-endian |
 | `devcaps` | [MS-DSPA](/protocols/ms-dspa.html), device capabilities | Big-endian |
 | `avctrl` | [MS-DMCT](/protocols/ms-dmct.html), [MS-DSPA](/protocols/ms-dspa.html) for volume and mute, [MS-DRMRI](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-drmri/2f31ff50-0679-4ec5-bd76-0bb855687128) for protected content | Big-endian |
-| `splash` | [MS-RRSP2](/protocols/ms-rrsp2.html) | As the client asks |
+| `splash` | [MS-RRSP2](/protocols/ms-rrsp2.html) | Big-endian |
 | `SSLDCMD` | [SSLDCMD](/open/ssldcmd.html), ours, only with SoftSled | Little-endian |
 
 RDP security is the standard kind, with RC4. The host doesn’t offer TLS or network level authentication on this listener.
@@ -78,7 +78,7 @@ The host picks one from the [capabilities](/protocols/ms-dspa.html#device-capabi
 
 | | Remote renderer | GDI |
 |---|---|---|
-| Capability | `RUI` true, `GDI` false | `GDI` true, `RUI` false |
+| Capability | `RUI` and `BIG` true, `GDI` false | `GDI` true, `RUI` false |
 | Interface | [MS-RRSP2](/protocols/ms-rrsp2.html): visuals, surfaces and animations the extender draws itself | Ordinary RDP bitmaps |
 | Animation | Full, at the extender’s own frame rate | Limited: 15 frames per second unless [changed](/protocols/ms-dspa.html#frame-rate-with-gdi) |
 | Video placement | A video surface in the visual tree | [Fast-path video updates](/protocols/fast-path.html) |

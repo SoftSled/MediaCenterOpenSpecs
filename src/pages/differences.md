@@ -17,6 +17,7 @@ Trust the last column: it’s what a real host does, or what fits.
 | [MS-DTAG](/protocols/ms-dtag.html#authenticators) | Doesn’t say how to write the endpoint id and certificate in an authenticator | With `uuid:`, and without line breaks | Checked with its own example |
 | [MS-DSPA](/protocols/ms-dspa.html#strings) | `XTY` must not begin with X | The Xbox 360 answers `XBOX360XTT` | {obs} |
 | [MS-DSPA](/protocols/ms-dspa.html#device-capabilities) | Doesn’t have `HCS` and `TBP` | Windows 7 asks for them | {obs} |
+| [MS-RRSP2](/protocols/ms-rrsp2.html#framing) §2.2.4 | Messages are in the client’s byte order, as agreed through the capabilities | Always big-endian: `RUI` only works with `BIG` true | {obs} |
 | [MS-RRSP2](/protocols/ms-rrsp2.html#animation) | `Animation_SetColorF` is message 0 | 12 | {obs} |
 | [MS-RRSP2](/protocols/ms-rrsp2.html#animation) | `Animation_SetRepeatCount` is message 30 | 31 is used for it | {obs} |
 | [MS-RRSP2](/protocols/ms-rrsp2.html#xedevice) | `CreateLine` of `XeDevice` and `Dx9Device` is message 0 | 8 | {inf} |
@@ -54,7 +55,6 @@ Pressing them in Media Center on a PC, with different things on screen, might al
 
 - What are functions 7 of [MS-DMCT](/protocols/ms-dmct.html#functions) and 1 of [MS-DSPA](/protocols/ms-dspa.html#functions)?
 - What do the two unknown fields in the [buffer fullness report](/media/rtp.html#buffer-fullness-reports) mean?
-- Which [zoom value](/protocols/fast-path.html#type-4-zoom) is which, 1 or 2?
 - What are the 8 bytes a host sends before the [MS-RRSP2 handshake](/protocols/ms-rrsp2.html#handshake)?
 - What do device message 26 and animation message 25 do in MS-RRSP2?
 - Does anything besides `User-Agent` and `PRT` decide whether H.264 is offered?

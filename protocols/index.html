@@ -55,7 +55,7 @@
 <tr><td><code>McxSess</code></td><td><a href="../protocols/ms-dsmn.html">MS-DSMN</a></td><td>Big-endian</td></tr>
 <tr><td><code>devcaps</code></td><td><a href="../protocols/ms-dspa.html">MS-DSPA</a>, device capabilities</td><td>Big-endian</td></tr>
 <tr><td><code>avctrl</code></td><td><a href="../protocols/ms-dmct.html">MS-DMCT</a>, <a href="../protocols/ms-dspa.html">MS-DSPA</a> for volume and mute, <a href="https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-drmri/2f31ff50-0679-4ec5-bd76-0bb855687128">MS-DRMRI</a> for protected content</td><td>Big-endian</td></tr>
-<tr><td><code>splash</code></td><td><a href="../protocols/ms-rrsp2.html">MS-RRSP2</a></td><td>As the client asks</td></tr>
+<tr><td><code>splash</code></td><td><a href="../protocols/ms-rrsp2.html">MS-RRSP2</a></td><td>Big-endian</td></tr>
 <tr><td><code>SSLDCMD</code></td><td><a href="../open/ssldcmd.html">SSLDCMD</a>, ours, only with SoftSled</td><td>Little-endian</td></tr>
 </tbody></table></div>
 <p>RDP security is the standard kind, with RC4. The host doesn’t offer TLS or network level authentication on this listener.</p>
@@ -72,7 +72,7 @@
 <h2 id="two-ways-to-draw">Two ways to draw <a class="anchor" href="#two-ways-to-draw" aria-label="Link to Two ways to draw">#</a></h2>
 <p>The host picks one from the <a href="../protocols/ms-dspa.html#device-capabilities">capabilities</a> the extender reports.</p>
 <div class="table"><table><thead><tr><th scope="col"></th><th scope="col">Remote renderer</th><th scope="col">GDI</th></tr></thead><tbody>
-<tr><td>Capability</td><td><code>RUI</code> true, <code>GDI</code> false</td><td><code>GDI</code> true, <code>RUI</code> false</td></tr>
+<tr><td>Capability</td><td><code>RUI</code> and <code>BIG</code> true, <code>GDI</code> false</td><td><code>GDI</code> true, <code>RUI</code> false</td></tr>
 <tr><td>Interface</td><td><a href="../protocols/ms-rrsp2.html">MS-RRSP2</a>: visuals, surfaces and animations the extender draws itself</td><td>Ordinary RDP bitmaps</td></tr>
 <tr><td>Animation</td><td>Full, at the extender’s own frame rate</td><td>Limited: 15 frames per second unless <a href="../protocols/ms-dspa.html#frame-rate-with-gdi">changed</a></td></tr>
 <tr><td>Video placement</td><td>A video surface in the visual tree</td><td><a href="../protocols/fast-path.html">Fast-path video updates</a></td></tr>

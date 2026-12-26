@@ -59,7 +59,7 @@ Rates seen are 1, 2, 3, 10, 20, 50 and 100, and the same negative for rewind.
 - The first Start can arrive before RTSP setup has finished. Keep it, and send one PLAY when the streams are ready.
 - Media Center repeats Start during playback, with the current position, as a kind of heartbeat. Treat a start time within 2 seconds of the current position as “keep going”. For music, allow only 20 ms.
 - Don’t turn those repeats into RTSP PLAY requests. A second PLAY that changes nothing ends the stream.
-- Answer GetDuration truthfully. With 0, music can’t be searched.
+- Answer GetDuration truthfully. With 0, music can’t be seeked.
 
 ## Events
 

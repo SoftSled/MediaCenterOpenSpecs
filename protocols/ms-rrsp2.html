@@ -21,7 +21,8 @@
 <h1>MS-RRSP2: Remote Rendering</h1>
 <p class="lead">Media Center’s interface, sent as objects rather than pictures. The host builds a tree of visuals and animations, and the extender draws it.</p>
 <p class="official"><span class="dim">Official document</span> <a href="https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-rrsp2/12e7b520-3f16-4c8d-9f2b-43d836955681">[MS-RRSP2]: Remote Rendering Server Protocol Version 2.0</a> <span class="dim">revision 6.0, 1 June 2017</span></p>
-<p>Channel <code>splash</code>. It’s used when the extender reports the <a href="../protocols/ms-dspa.html#device-capabilities">capability</a> <code>RUI</code>.</p>
+<p>Channel <code>splash</code>, <strong>big-endian</strong> throughout. It’s used when the extender reports the <a href="../protocols/ms-dspa.html#device-capabilities">capabilities</a> <code>RUI</code> and <code>BIG</code> as true.</p>
+<aside class="callout c-warn"><p><code>RUI</code> alone isn’t enough: remote rendering only works with <code>BIG</code> true as well. <span class="badge b-obs" title="Seen on the wire or in a running system by SoftSled2">Observed</span></p></aside>
 <p>The host creates objects on the extender and sends them messages. An object belongs to a class, and the meaning of a message number depends on the class of the object that receives it. So a client has to remember the class of every object.</p>
 <h2 id="handshake">Handshake <a class="anchor" href="#handshake" aria-label="Link to Handshake">#</a></h2>
 <p><span class="badge b-ms" title="Documented by Microsoft">Microsoft</span> The first bytes in each direction, in <strong>network byte order</strong>.</p>
@@ -60,7 +61,7 @@
 <tr><td>4</td><td><code>_msgid</code></td><td>Signed</td></tr>
 <tr><td>8</td><td><code>_idObjectSubject</code></td><td>The object it’s for</td></tr>
 </tbody></table></div>
-<p>The contents of messages are in the client’s byte order. The client chooses with the capability <code>BIG</code>, and hardware extenders are big-endian.</p>
+<p>The handshake and framing are always in network byte order. For the contents of messages the document says “client byte order”, as agreed through the capabilities (§2.2.4), which sounds as if a little-endian client could ask for its own. In practice <code>BIG</code> has to be true, so the contents are big-endian too <span class="badge b-obs" title="Seen on the wire or in a running system by SoftSled2">Observed</span>. That includes text: class names are UTF-16 <strong>big-endian</strong>.</p>
 <h2 id="types">Types <a class="anchor" href="#types" aria-label="Link to Types">#</a></h2>
 <p><span class="badge b-ms" title="Documented by Microsoft">Microsoft</span> §2.2.6.</p>
 <div class="table"><table><thead><tr><th scope="col">Type</th><th scope="col">Bytes</th><th scope="col">Layout</th></tr></thead><tbody>

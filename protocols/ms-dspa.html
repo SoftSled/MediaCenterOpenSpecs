@@ -52,7 +52,7 @@
 <tr><td><code>ARA</code></td><td>Media Center may restart itself</td><td>No</td><td></td></tr>
 <tr><td><code>AUD</code></td><td>Audio is allowed</td><td>Yes</td><td></td></tr>
 <tr><td><code>AUR</code></td><td>Audio that isn’t played by Windows Media Player is allowed</td><td>Yes</td><td></td></tr>
-<tr><td><code>BIG</code></td><td>The remote renderer is big-endian</td><td>With RUI</td><td>Goes with <code>RUI</code>.</td></tr>
+<tr><td><code>BIG</code></td><td>The remote renderer is big-endian</td><td>With RUI</td><td>Has to be true for <code>RUI</code> to work. <span class="badge b-obs" title="Seen on the wire or in a running system by SoftSled2">Observed</span></td></tr>
 <tr><td><code>BLB</code></td><td>Black letterbox bars are needed</td><td>No</td><td></td></tr>
 <tr><td><code>CCC</code></td><td>Closed captions are drawn by the client</td><td>No</td><td></td></tr>
 <tr><td><code>CDA</code></td><td>CDs can be played</td><td>No</td><td></td></tr>
@@ -80,7 +80,7 @@
 <tr><td><code>POP</code></td><td>Pop-ups are allowed</td><td>Setting</td><td></td></tr>
 <tr><td><code>REM</code></td><td>Treat input as coming from a remote</td><td>Yes</td><td></td></tr>
 <tr><td><code>RSZ</code></td><td>Raw stretched zoom is supported</td><td>Yes</td><td>Not on Vista.</td></tr>
-<tr><td><code>RUI</code></td><td>Use the remote renderer</td><td>Either GDI or RUI</td><td><a href="../protocols/ms-rrsp2.html">MS-RRSP2</a> on the <code>splash</code> channel. The alternative is <code>GDI</code>.</td></tr>
+<tr><td><code>RUI</code></td><td>Use the remote renderer</td><td>Either GDI or RUI</td><td><a href="../protocols/ms-rrsp2.html">MS-RRSP2</a> on the <code>splash</code> channel. Needs <code>BIG</code> as well. The alternative is <code>GDI</code>.</td></tr>
 <tr><td><code>SCR</code></td><td>The device has its own screen saver</td><td>Yes</td><td>See the flag in <a href="../protocols/ms-dsmn.html">Heartbeat</a>.</td></tr>
 <tr><td><code>SDM</code></td><td>Work around the screen data mode</td><td>No</td><td>Not on Windows 7 or later.</td></tr>
 <tr><td><code>SDN</code></td><td>The network is good enough for SD</td><td>Yes</td><td></td></tr>
