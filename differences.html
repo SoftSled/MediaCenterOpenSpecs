@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Differences and open questions – Media Center Open Specs</title>
+<meta name="description" content="Where Microsoft’s documents and real hosts disagree, and what nobody seems to know yet.">
+<meta property="og:title" content="Differences and open questions">
+<meta property="og:description" content="Where Microsoft’s documents and real hosts disagree, and what nobody seems to know yet.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23050a16' stroke='%2338b6ff' stroke-width='2'/%3E%3Cpath d='M11 10.500h10M11 16h10M11 21.500h6' stroke='%236ee0ff' stroke-width='2.400' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-root="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button><a class="brand" href="index.html"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="#38b6ff" stroke-width="2"/><path d="M11 10.500h10M11 16h10M11 21.500h6" stroke="#6ee0ff" stroke-width="2.200" stroke-linecap="round"/></svg><span>Media Center Open Specs</span></a>
+<div class="search"><input id="search" type="search" placeholder="Search the specs" aria-label="Search the specs" autocomplete="off"><kbd>/</kbd><div id="results" hidden></div></div></header>
+<div class="layout">
+<nav id="nav" aria-label="Pages"><div class="group"><h2>Start</h2><ul><li><a href="index.html">Home</a></li></ul></div><div class="group"><h2>Reference</h2><ul><li><a href="keybinds.html">Key bindings</a></li><li><a href="reference/command-codes.html">Command codes and API values</a></li></ul></div><div class="group"><h2>Extender protocols</h2><ul><li><a href="protocols/index.html">Overview</a></li><li><a href="protocols/ms-dslr.html">MS-DSLR: remoting</a></li><li><a href="protocols/ms-dsmn.html">MS-DSMN: session</a></li><li><a href="protocols/ms-dspa.html">MS-DSPA: properties</a></li><li><a href="protocols/ms-dmct.html">MS-DMCT: media control</a></li><li><a href="protocols/ms-dtag.html">MS-DTAG: pairing</a></li><li><a href="protocols/ms-rxad.html">MS-RXAD: advertisement</a></li><li><a href="protocols/ms-rrsp2.html">MS-RRSP2: rendering</a></li><li><a href="protocols/fast-path.html">Fast-path video (0x0D)</a></li></ul></div><div class="group"><h2>Media streaming</h2><ul><li><a href="media/rtsp.html">The RTSP session</a></li><li><a href="media/formats.html">Formats and SDP</a></li><li><a href="media/rtp.html">RTP packets and feedback</a></li></ul></div><div class="group"><h2>Open specs</h2><ul><li><a href="open/ssldcmd.html">SSLDCMD channel</a></li><li><a href="open/wmcaddon.html">.wmcaddon packages</a></li></ul></div><div class="group"><h2>About</h2><ul><li><a href="differences.html" aria-current="page">Differences and open questions</a></li><li><a href="about.html">Sources and licence</a></li></ul></div></nav>
+<main id="main">
+<h1>Differences and open questions</h1>
+<p class="lead">Where Microsoft’s documents and real hosts disagree, and what nobody seems to know yet.</p>
+
+<h2 id="where-the-documents-are-wrong">Where the documents are wrong <a class="anchor" href="#where-the-documents-are-wrong" aria-label="Link to Where the documents are wrong">#</a></h2>
+<p>Trust the last column: it’s what a real host does, or what fits.</p>
+<div class="table"><table><thead><tr><th scope="col">Document</th><th scope="col">It says</th><th scope="col">Instead</th><th scope="col"></th></tr></thead><tbody>
+<tr><td><a href="protocols/ms-dslr.html#the-dispenser">MS-DSLR</a> §2.2.2.1, §4.2</td><td>CreateService is function 1, DeleteService is 2</td><td>0 and 1</td><td><span class="badge b-obs" title="Seen on the wire or in a running system by SoftSled2">Observed</span></td></tr>
+<tr><td><a href="protocols/ms-dmct.html#start">MS-DMCT</a></td><td>The requested rate is an unsigned number</td><td>It’s a 32-bit float</td><td><span class="badge b-obs" title="Seen on the wire or in a running system by SoftSled2">Observed</span></td></tr>
+<tr><td><a href="protocols/ms-dmct.html#functions">MS-DMCT</a></td><td>Stop exists, without a function number</td><td>4</td><td><span class="badge b-obs" title="Seen on the wire or in a running system by SoftSled2">Observed</span></td></tr>
+<tr><td><a href="protocols/ms-dtag.html#authenticators">MS-DTAG</a></td><td>Doesn’t say how to write the endpoint id and certificate in an authenticator</td><td>With <code>uuid:</code>, and without line breaks</td><td>Checked with its own example</td></tr>
+<tr><td><a href="protocols/ms-dspa.html#strings">MS-DSPA</a></td><td><code>XTY</code> must not begin with X</td><td>The Xbox 360 answers <code>XBOX360XTT</code></td><td><span class="badge b-obs" title="Seen on the wire or in a running system by SoftSled2">Observed</span></td></tr>
+<tr><td><a href="protocols/ms-dspa.html#device-capabilities">MS-DSPA</a></td><td>Doesn’t have <code>HCS</code> and <code>TBP</code></td><td>Windows 7 asks for them</td><td><span class="badge b-obs" title="Seen on the wire or in a running system by SoftSled2">Observed</span></td></tr>
+<tr><td><a href="protocols/ms-rrsp2.html#animation">MS-RRSP2</a></td><td><code>Animation_SetColorF</code> is message 0</td><td>12</td><td><span class="badge b-obs" title="Seen on the wire or in a running system by SoftSled2">Observed</span></td></tr>
+<tr><td><a href="protocols/ms-rrsp2.html#animation">MS-RRSP2</a></td><td><code>Animation_SetRepeatCount</code> is message 30</td><td>31 is used for it</td><td><span class="badge b-obs" title="Seen on the wire or in a running system by SoftSled2">Observed</span></td></tr>
+<tr><td><a href="protocols/ms-rrsp2.html#xedevice">MS-RRSP2</a></td><td><code>CreateLine</code> of <code>XeDevice</code> and <code>Dx9Device</code> is message 0</td><td>8</td><td><span class="badge b-inf" title="Our best explanation, not confirmed">Inferred</span></td></tr>
+<tr><td><a href="protocols/ms-rrsp2.html#xaudsounddevice">MS-RRSP2</a></td><td><code>XAudSoundDevice_SetVolume</code> is message 0x36</td><td>5</td><td><span class="badge b-inf" title="Our best explanation, not confirmed">Inferred</span></td></tr>
+</tbody></table></div>
+<h2 id="not-documented-at-all">Not documented at all <a class="anchor" href="#not-documented-at-all" aria-label="Link to Not documented at all">#</a></h2>
+<ul><li><a href="protocols/ms-dsmn.html#binding-table">Function 4 of MS-DSMN</a>, which sends the key bindings.</li><li><a href="protocols/fast-path.html">Fast-path update 0x0D</a>, for video, zoom and sounds in GDI mode.</li><li><a href="media/rtp.html#buffer-fullness-reports">Buffer fullness reports</a>, without which the host hardly sends anything.</li><li>How the <a href="protocols/ms-dtag.html#the-setup-key">setup key</a> picks out one extender.</li></ul>
+<h2 id="open-questions">Open questions <a class="anchor" href="#open-questions" aria-label="Link to Open questions">#</a></h2>
+<p>If you know the answer to one of these, or have a capture from a real extender that shows it, that would help everyone.</p>
+<h3 id="unknown-keys">Unknown keys <a class="anchor" href="#unknown-keys" aria-label="Link to Unknown keys">#</a></h3>
+<p>The <a href="keybinds.html#what-an-extender-sends">binding table</a> has keys we can’t name:</p>
+<div class="table"><table><thead><tr><th scope="col">Id</th><th scope="col">Keys</th><th scope="col">What we think</th></tr></thead><tbody>
+<tr><td>14</td><td>Browser Back</td><td>Why does Back have two entries, and this one keys while 45 has none?</td></tr>
+<tr><td>51</td><td>None</td><td></td></tr>
+<tr><td>52</td><td><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>G</kbd></td><td></td></tr>
+<tr><td>60</td><td><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>H</kbd></td><td></td></tr>
+<tr><td>61–63</td><td><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Alt</kbd><span class="plus">+</span><kbd>F10</kbd> to <kbd>Ctrl</kbd><span class="plus">+</span><kbd>Alt</kbd><span class="plus">+</span><kbd>F12</kbd></td><td>Perhaps the 10, 11 and 12 number buttons of Japanese remotes</td></tr>
+<tr><td>74</td><td><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>N</kbd></td><td></td></tr>
+<tr><td>75</td><td><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>D</kbd></td><td></td></tr>
+<tr><td>76</td><td><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Alt</kbd><span class="plus">+</span><kbd>N</kbd></td><td></td></tr>
+</tbody></table></div>
+<p>Pressing them in Media Center on a PC, with different things on screen, might already settle some.</p>
+<h3 id="protocols">Protocols <a class="anchor" href="#protocols" aria-label="Link to Protocols">#</a></h3>
+<ul><li>What are functions 7 of <a href="protocols/ms-dmct.html#functions">MS-DMCT</a> and 1 of <a href="protocols/ms-dspa.html#functions">MS-DSPA</a>?</li><li>What do the two unknown fields in the <a href="media/rtp.html#buffer-fullness-reports">buffer fullness report</a> mean?</li><li>Which <a href="protocols/fast-path.html#type-4-zoom">zoom value</a> is which, 1 or 2?</li><li>What are the 8 bytes a host sends before the <a href="protocols/ms-rrsp2.html#handshake">MS-RRSP2 handshake</a>?</li><li>What do device message 26 and animation message 25 do in MS-RRSP2?</li><li>Does anything besides <code>User-Agent</code> and <code>PRT</code> decide whether H.264 is offered?</li></ul>
+<nav class="pager" aria-label="Previous and next"><a href="open/wmcaddon.html"><span>Previous</span>.wmcaddon packages</a><a class="next" href="about.html"><span>Next</span>Sources and licence</a></nav>
+<footer><a href="about.html">Sources and licence</a><br>A community reference, not affiliated with or endorsed by Microsoft. Windows, Windows Media Center and Xbox are trademarks of Microsoft Corporation.</footer>
+</main>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="d2"><a href="#where-the-documents-are-wrong">Where the documents are wrong</a></li><li class="d2"><a href="#not-documented-at-all">Not documented at all</a></li><li class="d2"><a href="#open-questions">Open questions</a></li><li class="d3"><a href="#unknown-keys">Unknown keys</a></li><li class="d3"><a href="#protocols">Protocols</a></li></ul></nav>
+</div>
+<script src="assets/search-index.js" defer></script>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

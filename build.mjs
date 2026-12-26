@@ -35,7 +35,7 @@ function inline(text) {
     .replace(/<(\/?(?:br|sup|sub|kbd|span|a|b|i|wbr)\b[^>]*)>/g, (_, t) => keep(`<${t}>`));
   text = esc(text).replace(/&amp;(\w+;)/g, '&$1')
     .replace(/\{(\w+)\}/g, (m, k) => badges[k] ? badge(k) : m)
-    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => `<a href="${u}">${t}</a>`)
+    .replace(/\[([^\]]+)\]\(((?:[^()\s]|\([^()\s]*\))+)\)/g, (_, t, u) => `<a href="${u}">${t}</a>`)
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(/(^|[\s(])\*([^*\s][^*]*)\*/g, '$1<em>$2</em>');
   while (/\u0001/.test(text)) text = text.replace(/\u0001(\d+)\u0002/g, (_, i) => kept[i]);
@@ -53,7 +53,7 @@ const generated = {
     const { shortcuts, sources } = json('keybinds');
     const areas = [...new Set(shortcuts.map(s => s.area))];
     return filter('shortcuts', 'Filter by action or key', areas) + '<div id="shortcuts">' + table(['Action', 'Keys', 'Area', 'Sources', 'Notes'],
-      shortcuts.map(s => ({ attr: ` data-area="${esc(s.area)}"`, cells: [inline(s.action), keys(s.keys), esc(s.area), s.src.map(x => `<span class="src" title="${esc(sources[x])}">${x}</span>`).join(' '), inline(s.note || '')] }))) + '</div>';
+      shortcuts.map(s => ({ attr: ` data-area="${esc(s.area)}"`, cells: [inline(s.action), keys(s.keys), esc(s.area), s.src.map(x => `<span class="src" title="${esc(sources[x])}">${x}</span>`).join(' ').replace(/^(.*)$/, '<span class="nowrap">$1</span>'), inline(s.note || '')] }))) + '</div>';
   },
   bindings: () => filter('bindings', 'Filter bindings') + '<div id="bindings">' + table(['Id', 'Keys sent', 'Button', 'Basis'], json('keybinds').bindings.map(b => [b.id, b.keys ? keys(b.keys) : '<em>none</em>', inline(b.button || '<span class="dim">Unknown</span>'), b.basis ? badge(b.basis) : '']) ) + '</div>',
   hid: () => table(['Button', 'Usage page', 'Usage', 'Report'], json('keybinds').hid.map(h => [esc(h.button), h.page, `<code>${h.usage}</code>`, `<code>${h.report}</code>`])),
@@ -181,7 +181,7 @@ ${toc}
 }
 for (const p of pages) { const f = join(root, p.url); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, page(p)); }
 
-const clean = s => s.replace(/\{\w+\}|\[\[|\]\]|<[^>]+>/g, ' ').replace(/\]\([^)]*\)/g, ' ').replace(/[`*|\[\]]/g, '').replace(/\s+/g, ' ').trim();
+const clean = s => s.replace(/\{\w+\}|\[\[|\]\]|<[^>]+>/g, ' ').replace(/\]\((?:[^()]|\([^()]*\))*\)/g, ' ').replace(/[`*|\[\]]/g, '').replace(/\s+/g, ' ').trim();
 writeFileSync(join(root, 'assets/search-index.js'), 'window.SPECS=' + JSON.stringify(listed.flatMap(p => p.text.filter(t => t.text.trim() || t.id).map(t => [p.url + (t.id ? '#' + t.id : ''), p.nav || p.title, t.title, clean(t.id ? t.text : p.title + ' ' + p.desc + ' ' + t.text)]))) + ';\n');
 for (const f of readdirSync(join(root, 'src/data'))) copyFileSync(join(root, 'src/data', f), join(root, 'data', f));
 

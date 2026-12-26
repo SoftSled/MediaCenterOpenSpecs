@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MS-DSPA: Property Access – Media Center Open Specs</title>
+<meta name="description" content="Named properties on the extender. One set describes what the device can do, and shapes the whole Media Center session. The other is volume and mute.">
+<meta property="og:title" content="MS-DSPA: Property Access">
+<meta property="og:description" content="Named properties on the extender. One set describes what the device can do, and shapes the whole Media Center session. The other is volume and mute.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23050a16' stroke='%2338b6ff' stroke-width='2'/%3E%3Cpath d='M11 10.500h10M11 16h10M11 21.500h6' stroke='%236ee0ff' stroke-width='2.400' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button><a class="brand" href="../index.html"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="#38b6ff" stroke-width="2"/><path d="M11 10.500h10M11 16h10M11 21.500h6" stroke="#6ee0ff" stroke-width="2.200" stroke-linecap="round"/></svg><span>Media Center Open Specs</span></a>
+<div class="search"><input id="search" type="search" placeholder="Search the specs" aria-label="Search the specs" autocomplete="off"><kbd>/</kbd><div id="results" hidden></div></div></header>
+<div class="layout">
+<nav id="nav" aria-label="Pages"><div class="group"><h2>Start</h2><ul><li><a href="../index.html">Home</a></li></ul></div><div class="group"><h2>Reference</h2><ul><li><a href="../keybinds.html">Key bindings</a></li><li><a href="../reference/command-codes.html">Command codes and API values</a></li></ul></div><div class="group"><h2>Extender protocols</h2><ul><li><a href="../protocols/index.html">Overview</a></li><li><a href="../protocols/ms-dslr.html">MS-DSLR: remoting</a></li><li><a href="../protocols/ms-dsmn.html">MS-DSMN: session</a></li><li><a href="../protocols/ms-dspa.html" aria-current="page">MS-DSPA: properties</a></li><li><a href="../protocols/ms-dmct.html">MS-DMCT: media control</a></li><li><a href="../protocols/ms-dtag.html">MS-DTAG: pairing</a></li><li><a href="../protocols/ms-rxad.html">MS-RXAD: advertisement</a></li><li><a href="../protocols/ms-rrsp2.html">MS-RRSP2: rendering</a></li><li><a href="../protocols/fast-path.html">Fast-path video (0x0D)</a></li></ul></div><div class="group"><h2>Media streaming</h2><ul><li><a href="../media/rtsp.html">The RTSP session</a></li><li><a href="../media/formats.html">Formats and SDP</a></li><li><a href="../media/rtp.html">RTP packets and feedback</a></li></ul></div><div class="group"><h2>Open specs</h2><ul><li><a href="../open/ssldcmd.html">SSLDCMD channel</a></li><li><a href="../open/wmcaddon.html">.wmcaddon packages</a></li></ul></div><div class="group"><h2>About</h2><ul><li><a href="../differences.html">Differences and open questions</a></li><li><a href="../about.html">Sources and licence</a></li></ul></div></nav>
+<main id="main">
+<h1>MS-DSPA: Property Access</h1>
+<p class="lead">Named properties on the extender. One set describes what the device can do, and shapes the whole Media Center session. The other is volume and mute.</p>
+<p class="official"><span class="dim">Official document</span> <a href="https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-dspa/30db849b-5a79-4844-a2f3-140ef7e82f34">[MS-DSPA]: Device Session Property Access Protocol</a> <span class="dim">revision 4.0, 1 June 2017</span></p>
+<p>Over <a href="../protocols/ms-dslr.html">MS-DSLR</a>. The same interface is created twice: with the capabilities class on <code>devcaps</code>, and with the audio and video class on <code>avctrl</code>.</p>
+<h2 id="functions">Functions <a class="anchor" href="#functions" aria-label="Link to Functions">#</a></h2>
+<div class="table"><table><thead><tr><th scope="col">Handle</th><th scope="col">Function</th><th scope="col">Arguments</th><th scope="col">Result</th></tr></thead><tbody>
+<tr><td>0</td><td>GetStringProperty</td><td>Name (Utf8Str)</td><td><code>HRESULT</code>, value (Utf8Str)</td></tr>
+<tr><td>1</td><td>Probably SetStringProperty <span class="badge b-inf" title="Our best explanation, not confirmed">Inferred</span></td><td></td><td>The document’s example mentions it, but nothing defines it</td></tr>
+<tr><td>2</td><td>GetDWORDProperty</td><td>Name (Utf8Str)</td><td><code>HRESULT</code>, value (u32)</td></tr>
+<tr><td>3</td><td>SetDWORDProperty</td><td>Name (Utf8Str), value (u32)</td><td><code>HRESULT</code></td></tr>
+</tbody></table></div>
+<div class="table"><table><thead><tr><th scope="col">Result</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td><code>S_OK</code> (0)</td><td>Here it is</td></tr>
+<tr><td><code>S_FALSE</code> (1)</td><td>There is no such property</td></tr>
+<tr><td><code>E_NOTIMPL</code> (<code>0x80004001</code>)</td><td>Not supported</td></tr>
+</tbody></table></div>
+<h2 id="audio-and-video-properties">Audio and video properties <a class="anchor" href="#audio-and-video-properties" aria-label="Link to Audio and video properties">#</a></h2>
+<p><span class="badge b-ms" title="Documented by Microsoft">Microsoft</span> On <code>avctrl</code>.</p>
+<div class="table"><table><thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col"></th></tr></thead><tbody>
+<tr><td><code>XspHostAddress</code></td><td>String</td><td>The host’s own address, IPv4 or IPv6. SoftSled2 answers with the address it connected to</td></tr>
+<tr><td><code>IsMuted</code></td><td>DWORD</td><td>0 or 1</td></tr>
+<tr><td><code>Volume</code></td><td>DWORD</td><td>0 to 65535</td></tr>
+<tr><td><code>WmvTrickModesSupported</code></td><td>DWORD</td><td>Read only</td></tr>
+</tbody></table></div>
+<h2 id="device-capabilities">Device capabilities <a class="anchor" href="#device-capabilities" aria-label="Link to Device capabilities">#</a></h2>
+<p>On <code>devcaps</code>. The host asks for each of these at the start of the session, and Media Center turns features on or off accordingly. True is any value but 0.</p>
+<p>The third column is what SoftSled2 answers, as an example of a set that works. <em>Setting</em> means it depends on the user’s choice.</p>
+<div class="filter" data-for="caps"><input type="search" aria-label="Filter capabilities" placeholder="Filter capabilities"><span class="count" aria-live="polite"></span></div><div id="caps"><div class="table"><table><thead><tr><th scope="col">Name</th><th scope="col">Meaning when true</th><th scope="col">SoftSled2 answers</th><th scope="col">Notes</th></tr></thead><tbody>
+<tr><td><code>2DA</code></td><td>2D animation is allowed</td><td>Setting</td><td></td></tr>
+<tr><td><code>ANI</code></td><td>Demanding animation is allowed</td><td>Setting</td><td></td></tr>
+<tr><td><code>APP</code></td><td>The notification area program may run</td><td>No</td><td></td></tr>
+<tr><td><code>ARA</code></td><td>Media Center may restart itself</td><td>No</td><td></td></tr>
+<tr><td><code>AUD</code></td><td>Audio is allowed</td><td>Yes</td><td></td></tr>
+<tr><td><code>AUR</code></td><td>Audio that isn’t played by Windows Media Player is allowed</td><td>Yes</td><td></td></tr>
+<tr><td><code>BIG</code></td><td>The remote renderer is big-endian</td><td>With RUI</td><td>Goes with <code>RUI</code>.</td></tr>
+<tr><td><code>BLB</code></td><td>Black letterbox bars are needed</td><td>No</td><td></td></tr>
+<tr><td><code>CCC</code></td><td>Closed captions are drawn by the client</td><td>No</td><td></td></tr>
+<tr><td><code>CDA</code></td><td>CDs can be played</td><td>No</td><td></td></tr>
+<tr><td><code>CLO</code></td><td>There is a close button</td><td>No</td><td></td></tr>
+<tr><td><code>CPY</code></td><td>CDs can be copied</td><td>No</td><td></td></tr>
+<tr><td><code>CRC</code></td><td>CDs can be burned</td><td>No</td><td></td></tr>
+<tr><td><code>DES</code></td><td>Media Center is the shell</td><td>No</td><td></td></tr>
+<tr><td><code>DOC</code></td><td>My Documents is populated</td><td>No</td><td></td></tr>
+<tr><td><code>DRC</code></td><td>DVDs can be burned</td><td>No</td><td></td></tr>
+<tr><td><code>DVD</code></td><td>DVDs can be played</td><td>Yes</td><td></td></tr>
+<tr><td><code>EXT</code></td><td>Extender settings are shown</td><td>Yes</td><td></td></tr>
+<tr><td><code>FPD</code></td><td>“FPD” is allowed</td><td>No</td><td>The document doesn’t say what FPD stands for.</td></tr>
+<tr><td><code>GDI</code></td><td>Use the GDI renderer</td><td>Either GDI or RUI</td><td>Pictures arrive as RDP drawing. The alternative is <code>RUI</code>.</td></tr>
+<tr><td><code>H02</code></td><td>Help for desktop distance</td><td>Yes</td><td></td></tr>
+<tr><td><code>H10</code></td><td>Help for sofa distance</td><td>Yes</td><td></td></tr>
+<tr><td><code>HCS</code></td><td>High contrast</td><td>Yes</td><td>Asked for by Windows 7, not in the document. <span class="badge b-obs" title="Seen on the wire or in a running system by SoftSled2">Observed</span></td></tr>
+<tr><td><code>HDN</code></td><td>The network is good enough for HD</td><td>Yes</td><td></td></tr>
+<tr><td><code>HDV</code></td><td>HD content is allowed</td><td>Setting</td><td></td></tr>
+<tr><td><code>HTM</code></td><td>HTML pages are allowed</td><td>No</td><td></td></tr>
+<tr><td><code>MAR</code></td><td>Overscan margins are needed</td><td>Setting</td><td></td></tr>
+<tr><td><code>MUT</code></td><td>Media Center shows mute</td><td>Yes</td><td></td></tr>
+<tr><td><code>NLZ</code></td><td>Non-linear zoom is supported</td><td>Yes</td><td></td></tr>
+<tr><td><code>ONS</code></td><td>Online Spotlight is shown</td><td>No</td><td></td></tr>
+<tr><td><code>PHO</code></td><td>Advanced photo features</td><td>Yes</td><td></td></tr>
+<tr><td><code>POP</code></td><td>Pop-ups are allowed</td><td>Setting</td><td></td></tr>
+<tr><td><code>REM</code></td><td>Treat input as coming from a remote</td><td>Yes</td><td></td></tr>
+<tr><td><code>RSZ</code></td><td>Raw stretched zoom is supported</td><td>Yes</td><td>Not on Vista.</td></tr>
+<tr><td><code>RUI</code></td><td>Use the remote renderer</td><td>Either GDI or RUI</td><td><a href="../protocols/ms-rrsp2.html">MS-RRSP2</a> on the <code>splash</code> channel. The alternative is <code>GDI</code>.</td></tr>
+<tr><td><code>SCR</code></td><td>The device has its own screen saver</td><td>Yes</td><td>See the flag in <a href="../protocols/ms-dsmn.html">Heartbeat</a>.</td></tr>
+<tr><td><code>SDM</code></td><td>Work around the screen data mode</td><td>No</td><td>Not on Windows 7 or later.</td></tr>
+<tr><td><code>SDN</code></td><td>The network is good enough for SD</td><td>Yes</td><td></td></tr>
+<tr><td><code>SOU</code></td><td>Interface sounds</td><td>Setting</td><td></td></tr>
+<tr><td><code>SUP</code></td><td>RDP “super blt” is supported</td><td>Yes</td><td>The key to the <a href="../protocols/fast-path.html">fast-path video updates</a>. <span class="badge b-obs" title="Seen on the wire or in a running system by SoftSled2">Observed</span></td></tr>
+<tr><td><code>SYN</code></td><td>Content can be synced to a device</td><td>No</td><td></td></tr>
+<tr><td><code>TBA</code></td><td>The toolbar is shown</td><td>Setting</td><td></td></tr>
+<tr><td><code>TBP</code></td><td>The toolbar stays</td><td>No</td><td>Asked for by Windows 7, not in the document. <span class="badge b-obs" title="Seen on the wire or in a running system by SoftSled2">Observed</span></td></tr>
+<tr><td><code>TVS</code></td><td>A skin for television</td><td>Setting</td><td></td></tr>
+<tr><td><code>VID</code></td><td>Video is allowed</td><td>Yes</td><td></td></tr>
+<tr><td><code>VIZ</code></td><td>Visualisations are allowed</td><td>Yes</td><td></td></tr>
+<tr><td><code>VOL</code></td><td>Media Center shows the volume</td><td>Yes</td><td></td></tr>
+<tr><td><code>W32</code></td><td>Win32 content is allowed</td><td>No</td><td></td></tr>
+<tr><td><code>WE2</code></td><td>Web pages for desktop distance</td><td>Yes</td><td></td></tr>
+<tr><td><code>WEB</code></td><td>Web pages for sofa distance</td><td>Yes</td><td></td></tr>
+<tr><td><code>WID</code></td><td>The display is widescreen</td><td>No</td><td></td></tr>
+<tr><td><code>WIN</code></td><td>Media Center can run in a window</td><td>No</td><td></td></tr>
+<tr><td><code>ZOM</code></td><td>Video zoom is supported</td><td>Yes</td><td></td></tr>
+</tbody></table></div></div>
+<h3 id="strings">Strings <a class="anchor" href="#strings" aria-label="Link to Strings">#</a></h3>
+<div class="table"><table><thead><tr><th scope="col">Name</th><th scope="col">Value</th></tr></thead><tbody>
+<tr><td><code>NAM</code></td><td>Name of the client. The document’s example is <code>McxClient</code></td></tr>
+<tr><td><code>PRT</code></td><td>Formats the device can play, see below. At most 2048 characters</td></tr>
+<tr><td><code>XTY</code></td><td>Kind of extender. At most 2048 characters</td></tr>
+<tr><td><code>PBV</code></td><td>Version</td></tr>
+</tbody></table></div>
+<p><code>PRT</code>, <code>XTY</code> and <code>PBV</code> don’t exist on Vista.</p>
+<aside class="callout c-note"><p>The document says <code>XTY</code> must not begin with X. An Xbox 360 answers <code>XBOX360XTT</code> <span class="badge b-obs" title="Seen on the wire or in a running system by SoftSled2">Observed</span>.</p></aside>
+<h2 id="what-the-device-can-play">What the device can play <a class="anchor" href="#what-the-device-can-play" aria-label="Link to What the device can play">#</a></h2>
+<p><span class="badge b-ms" title="Documented by Microsoft">Microsoft</span> <code>PRT</code> is a UPnP <code>protocolInfo</code> list. Each entry has a transport, a MIME type and one or more profile names, which are either DLNA’s (<code>DLNA.ORG_PN</code>) or Microsoft’s (<code>MICROSOFT.COM_PN</code>):</p>
+<div class="code"><span class="lang">text</span><pre tabindex="0"><code>rtsp-rtp-udp:*:audio/mpeg:DLNA.ORG_PN=MP3
+rtsp-rtp-udp:*:video/mpeg:MICROSOFT.COM_PN=DVRMS_MPEG2</code></pre></div>
+<p>The host uses it to decide whether to send a file as it is or convert it. If the only audio profile is MP3, everything else is converted to MP3 or WMV first <span class="badge b-obs" title="Seen on the wire or in a running system by SoftSled2">Observed</span>.</p>
+<div class="table"><table><thead><tr><th scope="col">Content</th><th scope="col">Profile names</th></tr></thead><tbody>
+<tr><td>WMA</td><td><code>WMABASE</code>, <code>WMAFULL</code>, <code>WMAPRO</code>, <code>WMALSL</code> (Microsoft, lossless)</td></tr>
+<tr><td>MP3 and PCM</td><td><code>MP3</code>, <code>WAV_PCM</code> (Microsoft)</td></tr>
+<tr><td>Recorded TV, MPEG-2</td><td><code>DVRMS_MPEG2</code> (Microsoft)</td></tr>
+<tr><td>WMV</td><td><code>WMVHIGH_PRO</code>, <code>WMVHIGH_FULL</code>, <code>WMVHIGH_LSL</code> (Microsoft)</td></tr>
+<tr><td>VC-1 Advanced Profile</td><td><code>VC1_APL2_FULL</code>, <code>VC1_APL2_PRO</code>, <code>VC1_APL2_LSL</code>, <code>VC1_APL3_FULL</code>, <code>VC1_APL3_PRO</code> (Microsoft)</td></tr>
+<tr><td>MPEG-4 Part 2</td><td><code>MPEG4_P2_MP4_ASP_L5_…</code>, <code>MPEG4_P2_AVI_ASP_L5_…</code>, <code>MPEG4_P2_TS_ASP_…</code>, each ending in <code>MPEG1_L3</code> or <code>AC3</code> for the sound (Microsoft for MP4 and AVI)</td></tr>
+<tr><td>H.264</td><td><code>AVC_MP4_MP_HD_…</code>, <code>AVC_MP4_MP_SD_…</code>, <code>AVC_TS_MP_HD_…</code>, <code>AVC_AVI_MP_HD_L4_1_…</code>, each ending in <code>MPEG1_L3</code> or <code>AC3</code></td></tr>
+<tr><td>MPEG-1 and program streams</td><td><code>MPEG1</code>, <code>MPEG_PS_NTSC</code>, <code>MPEG_PS_PAL</code></td></tr>
+</tbody></table></div>
+<h2 id="frame-rate-with-gdi">Frame rate with GDI <a class="anchor" href="#frame-rate-with-gdi" aria-label="Link to Frame rate with GDI">#</a></h2>
+<p><span class="badge b-obs" title="Seen on the wire or in a running system by SoftSled2">Observed</span> When the extender uses the GDI renderer, Media Center limits its animations to 15 frames per second. A DWORD called <code>FPS</code> on the host changes that:</p>
+<div class="code"><span class="lang">text</span><pre tabindex="0"><code>HKLM\SOFTWARE\Microsoft\MediaCenterPeripheral\Capabilities
+    FPS = REG_DWORD, frames per second</code></pre></div>
+<h2 id="example">Example <a class="anchor" href="#example" aria-label="Link to Example">#</a></h2>
+<p><span class="badge b-obs" title="Seen on the wire or in a running system by SoftSled2">Observed</span> The host asks for <code>XspHostAddress</code>, and the extender answers <code>192.0.2.5</code>.</p>
+<div class="code"><span class="lang">hex</span><pre tabindex="0"><code>00 00 00 10  00 01                                    request, 16 bytes, 1 child
+00 00 00 01  00 00 00 04  00 00 00 02  00 00 00 00    request 4, service 2, GetStringProperty
+00 00 00 12  00 00                                    18 bytes
+00 00 00 0E  58 73 70 48 6F 73 74 41 64 64 72 65 73 73   &quot;XspHostAddress&quot;</code></pre></div>
+<div class="code"><span class="lang">hex</span><pre tabindex="0"><code>00 00 00 08  00 01                                    response, 8 bytes, 1 child
+00 00 00 02  00 00 00 04                              to request 4
+00 00 00 11  00 00                                    17 bytes
+00 00 00 00                                           S_OK
+00 00 00 09  31 39 32 2E 30 2E 32 2E 35               &quot;192.0.2.5&quot;</code></pre></div>
+<nav class="pager" aria-label="Previous and next"><a href="../protocols/ms-dsmn.html"><span>Previous</span>MS-DSMN: session</a><a class="next" href="../protocols/ms-dmct.html"><span>Next</span>MS-DMCT: media control</a></nav>
+<footer><a href="../about.html">Sources and licence</a><br>A community reference, not affiliated with or endorsed by Microsoft. Windows, Windows Media Center and Xbox are trademarks of Microsoft Corporation.</footer>
+</main>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="d2"><a href="#functions">Functions</a></li><li class="d2"><a href="#audio-and-video-properties">Audio and video properties</a></li><li class="d2"><a href="#device-capabilities">Device capabilities</a></li><li class="d3"><a href="#strings">Strings</a></li><li class="d2"><a href="#what-the-device-can-play">What the device can play</a></li><li class="d2"><a href="#frame-rate-with-gdi">Frame rate with GDI</a></li><li class="d2"><a href="#example">Example</a></li></ul></nav>
+</div>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

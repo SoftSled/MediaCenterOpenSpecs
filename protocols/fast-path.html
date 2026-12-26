@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fast-path video updates – Media Center Open Specs</title>
+<meta name="description" content="How the host tells an extender in GDI mode where the video goes and how to zoom it. An RDP fast-path update that isn’t in any document we know.">
+<meta property="og:title" content="Fast-path video updates">
+<meta property="og:description" content="How the host tells an extender in GDI mode where the video goes and how to zoom it. An RDP fast-path update that isn’t in any document we know.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23050a16' stroke='%2338b6ff' stroke-width='2'/%3E%3Cpath d='M11 10.500h10M11 16h10M11 21.500h6' stroke='%236ee0ff' stroke-width='2.400' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button><a class="brand" href="../index.html"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="#38b6ff" stroke-width="2"/><path d="M11 10.500h10M11 16h10M11 21.500h6" stroke="#6ee0ff" stroke-width="2.200" stroke-linecap="round"/></svg><span>Media Center Open Specs</span></a>
+<div class="search"><input id="search" type="search" placeholder="Search the specs" aria-label="Search the specs" autocomplete="off"><kbd>/</kbd><div id="results" hidden></div></div></header>
+<div class="layout">
+<nav id="nav" aria-label="Pages"><div class="group"><h2>Start</h2><ul><li><a href="../index.html">Home</a></li></ul></div><div class="group"><h2>Reference</h2><ul><li><a href="../keybinds.html">Key bindings</a></li><li><a href="../reference/command-codes.html">Command codes and API values</a></li></ul></div><div class="group"><h2>Extender protocols</h2><ul><li><a href="../protocols/index.html">Overview</a></li><li><a href="../protocols/ms-dslr.html">MS-DSLR: remoting</a></li><li><a href="../protocols/ms-dsmn.html">MS-DSMN: session</a></li><li><a href="../protocols/ms-dspa.html">MS-DSPA: properties</a></li><li><a href="../protocols/ms-dmct.html">MS-DMCT: media control</a></li><li><a href="../protocols/ms-dtag.html">MS-DTAG: pairing</a></li><li><a href="../protocols/ms-rxad.html">MS-RXAD: advertisement</a></li><li><a href="../protocols/ms-rrsp2.html">MS-RRSP2: rendering</a></li><li><a href="../protocols/fast-path.html" aria-current="page">Fast-path video (0x0D)</a></li></ul></div><div class="group"><h2>Media streaming</h2><ul><li><a href="../media/rtsp.html">The RTSP session</a></li><li><a href="../media/formats.html">Formats and SDP</a></li><li><a href="../media/rtp.html">RTP packets and feedback</a></li></ul></div><div class="group"><h2>Open specs</h2><ul><li><a href="../open/ssldcmd.html">SSLDCMD channel</a></li><li><a href="../open/wmcaddon.html">.wmcaddon packages</a></li></ul></div><div class="group"><h2>About</h2><ul><li><a href="../differences.html">Differences and open questions</a></li><li><a href="../about.html">Sources and licence</a></li></ul></div></nav>
+<main id="main">
+<h1>Fast-path video updates</h1>
+<p class="lead">How the host tells an extender in GDI mode where the video goes and how to zoom it. An RDP fast-path update that isn’t in any document we know.</p>
+
+<p><span class="badge b-obs" title="Seen on the wire or in a running system by SoftSled2">Observed</span> With the GDI renderer there’s no visual tree to put the video in. Instead the host sends a fast-path update with code <code>0x0D</code>, which standard RDP clients ignore. The host uses it when the extender reports the <a href="../protocols/ms-dspa.html#device-capabilities">capability</a> <code>SUP</code>.</p>
+<p>With <code>SUP</code> the interface also arrives as 32-bit bitmaps with an alpha value for every pixel, so it can be drawn over the video.</p>
+<h2 id="layout">Layout <a class="anchor" href="#layout" aria-label="Link to Layout">#</a></h2>
+<div class="table"><table><thead><tr><th scope="col">Offset</th><th scope="col">Size</th><th scope="col">Byte order</th><th scope="col">Field</th></tr></thead><tbody>
+<tr><td>0</td><td>4</td><td></td><td><code>0D 00 00 00</code></td></tr>
+<tr><td>4</td><td>4</td><td>Little</td><td>Body length</td></tr>
+<tr><td>8</td><td>4</td><td>Big</td><td>Version, 2</td></tr>
+<tr><td>12</td><td>4</td><td>Big</td><td>Inner length: body length − 8</td></tr>
+<tr><td>16</td><td>4</td><td>Big</td><td>Inner length − 8</td></tr>
+<tr><td>20</td><td>4</td><td>Big</td><td>Type</td></tr>
+<tr><td>24</td><td></td><td>Big</td><td>Depends on the type</td></tr>
+</tbody></table></div>
+<p>The first two fields are RDP’s, the rest is Media Center’s, which explains the change in byte order.</p>
+<div class="table"><table><thead><tr><th scope="col">Type</th><th scope="col">Total size</th><th scope="col">What</th></tr></thead><tbody>
+<tr><td>1, 2</td><td>24</td><td>Heartbeats, nothing after the header <span class="badge b-inf" title="Our best explanation, not confirmed">Inferred</span></td></tr>
+<tr><td>3</td><td>32</td><td>Where the video goes</td></tr>
+<tr><td>4</td><td>28</td><td>Zoom</td></tr>
+<tr><td>5</td><td>44</td><td>Play an interface sound from a slot</td></tr>
+<tr><td>6</td><td>Varies</td><td>The data of an interface sound</td></tr>
+<tr><td>7</td><td>28</td><td>Stream start <span class="badge b-inf" title="Our best explanation, not confirmed">Inferred</span>. The value is 5</td></tr>
+</tbody></table></div>
+<h2 id="type-3-position">Type 3: position <a class="anchor" href="#type-3-position" aria-label="Link to Type 3: position">#</a></h2>
+<div class="table"><table><thead><tr><th scope="col">Offset</th><th scope="col">Size</th><th scope="col">Field</th></tr></thead><tbody>
+<tr><td>24</td><td>2</td><td>x</td></tr>
+<tr><td>26</td><td>2</td><td>y</td></tr>
+<tr><td>28</td><td>2</td><td>Width</td></tr>
+<tr><td>30</td><td>2</td><td>Height</td></tr>
+</tbody></table></div>
+<p>In pixels of the session’s desktop. Scale them if you show the session at another size.</p>
+<h2 id="type-4-zoom">Type 4: zoom <a class="anchor" href="#type-4-zoom" aria-label="Link to Type 4: zoom">#</a></h2>
+<p>A u32 at offset 24. The user steps through these with the Zoom button or <kbd>Ctrl</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>Z</kbd>.</p>
+<div class="table"><table><thead><tr><th scope="col">Value</th><th scope="col">Mode</th></tr></thead><tbody>
+<tr><td>0</td><td>Normal</td></tr>
+<tr><td>1</td><td>Stretch the sides</td></tr>
+<tr><td>2</td><td>Stretch top and bottom, cropping what doesn’t fit</td></tr>
+<tr><td>3</td><td>Dynamic: the sides are stretched more than the middle</td></tr>
+</tbody></table></div>
+<aside class="callout c-warn"><p>SoftSled2’s decoder uses this table, but a comment in the same file has 1 and 2 the other way round. Check them against a real host before relying on them. The order 0, 1, 2, 3 as the user presses Zoom is certain.</p></aside>
+<h2 id="types-5-6-and-7-interface-sounds">Types 5, 6 and 7: interface sounds <a class="anchor" href="#types-5-6-and-7-interface-sounds" aria-label="Link to Types 5, 6 and 7: interface sounds">#</a></h2>
+<p>The clicks and swooshes of the menus. The extender keeps each sound in a numbered slot, so the host sends it only once.</p>
+<ol><li><strong>Type 6</strong> brings the sound. After the first 44 bytes the rest is PCM: 16 bits, <strong>big-endian</strong>, 44,100 Hz, stereo.</li><li><strong>Type 5</strong> follows. Its last byte, at offset 43, is the slot. If a type 6 came just before, store that sound in the slot and play it. If not, play what’s already in the slot.</li></ol>
+<p>SoftSled2 ignores a repeat of the same slot within 50 ms, and drops a queue of short sounds when a new one arrives, so that fast scrolling doesn’t lag behind.</p>
+<nav class="pager" aria-label="Previous and next"><a href="../protocols/ms-rrsp2.html"><span>Previous</span>MS-RRSP2: rendering</a><a class="next" href="../media/rtsp.html"><span>Next</span>The RTSP session</a></nav>
+<footer><a href="../about.html">Sources and licence</a><br>A community reference, not affiliated with or endorsed by Microsoft. Windows, Windows Media Center and Xbox are trademarks of Microsoft Corporation.</footer>
+</main>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="d2"><a href="#layout">Layout</a></li><li class="d2"><a href="#type-3-position">Type 3: position</a></li><li class="d2"><a href="#type-4-zoom">Type 4: zoom</a></li><li class="d2"><a href="#types-5-6-and-7-interface-sounds">Types 5, 6 and 7: interface sounds</a></li></ul></nav>
+</div>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

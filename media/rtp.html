@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RTP packets, timing and feedback – Media Center Open Specs</title>
+<meta name="description" content="The payload header in front of every piece of media, the clock that keeps sound and picture together, and the reports the host needs from you.">
+<meta property="og:title" content="RTP packets, timing and feedback">
+<meta property="og:description" content="The payload header in front of every piece of media, the clock that keeps sound and picture together, and the reports the host needs from you.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23050a16' stroke='%2338b6ff' stroke-width='2'/%3E%3Cpath d='M11 10.500h10M11 16h10M11 21.500h6' stroke='%236ee0ff' stroke-width='2.400' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button><a class="brand" href="../index.html"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="#38b6ff" stroke-width="2"/><path d="M11 10.500h10M11 16h10M11 21.500h6" stroke="#6ee0ff" stroke-width="2.200" stroke-linecap="round"/></svg><span>Media Center Open Specs</span></a>
+<div class="search"><input id="search" type="search" placeholder="Search the specs" aria-label="Search the specs" autocomplete="off"><kbd>/</kbd><div id="results" hidden></div></div></header>
+<div class="layout">
+<nav id="nav" aria-label="Pages"><div class="group"><h2>Start</h2><ul><li><a href="../index.html">Home</a></li></ul></div><div class="group"><h2>Reference</h2><ul><li><a href="../keybinds.html">Key bindings</a></li><li><a href="../reference/command-codes.html">Command codes and API values</a></li></ul></div><div class="group"><h2>Extender protocols</h2><ul><li><a href="../protocols/index.html">Overview</a></li><li><a href="../protocols/ms-dslr.html">MS-DSLR: remoting</a></li><li><a href="../protocols/ms-dsmn.html">MS-DSMN: session</a></li><li><a href="../protocols/ms-dspa.html">MS-DSPA: properties</a></li><li><a href="../protocols/ms-dmct.html">MS-DMCT: media control</a></li><li><a href="../protocols/ms-dtag.html">MS-DTAG: pairing</a></li><li><a href="../protocols/ms-rxad.html">MS-RXAD: advertisement</a></li><li><a href="../protocols/ms-rrsp2.html">MS-RRSP2: rendering</a></li><li><a href="../protocols/fast-path.html">Fast-path video (0x0D)</a></li></ul></div><div class="group"><h2>Media streaming</h2><ul><li><a href="../media/rtsp.html">The RTSP session</a></li><li><a href="../media/formats.html">Formats and SDP</a></li><li><a href="../media/rtp.html" aria-current="page">RTP packets and feedback</a></li></ul></div><div class="group"><h2>Open specs</h2><ul><li><a href="../open/ssldcmd.html">SSLDCMD channel</a></li><li><a href="../open/wmcaddon.html">.wmcaddon packages</a></li></ul></div><div class="group"><h2>About</h2><ul><li><a href="../differences.html">Differences and open questions</a></li><li><a href="../about.html">Sources and licence</a></li></ul></div></nav>
+<main id="main">
+<h1>RTP packets, timing and feedback</h1>
+<p class="lead">The payload header in front of every piece of media, the clock that keeps sound and picture together, and the reports the host needs from you.</p>
+
+<h2 id="the-payload-header">The payload header <a class="anchor" href="#the-payload-header" aria-label="Link to The payload header">#</a></h2>
+<p><span class="badge b-ms" title="Documented by Microsoft">Microsoft</span> Defined in <em>RTP Payload Format for Windows Media Audio and Video</em> (Microsoft, 2004, §3.6), a separate document from the Open Specifications. After the RTP header comes this one, with a varying length. All numbers are big-endian. Three groups of flags say which fields are there, and the fields come in the order of the tables.</p>
+<h3 id="first-about-the-packet">First: about the packet <a class="anchor" href="#first-about-the-packet" aria-label="Link to First: about the packet">#</a></h3>
+<div class="table"><table><thead><tr><th scope="col">Bit</th><th scope="col">Name</th><th scope="col">When set</th></tr></thead><tbody>
+<tr><td><code>0x80</code></td><td>ST</td><td>A 32-bit send time follows</td></tr>
+<tr><td><code>0x40</code></td><td>CP</td><td>A 64-bit NTP time and a 32-bit RTP time follow</td></tr>
+<tr><td><code>0x20</code>, <code>0x10</code>, <code>0x08</code></td><td>R1–R3</td><td>Reserved. A 32-bit field for each</td></tr>
+<tr><td><code>0x04</code>, <code>0x02</code></td><td></td><td>Not used</td></tr>
+<tr><td><code>0x01</code></td><td>B2P</td><td>The second group follows</td></tr>
+</tbody></table></div>
+<h3 id="second-about-the-piece-of-media">Second: about the piece of media <a class="anchor" href="#second-about-the-piece-of-media" aria-label="Link to Second: about the piece of media">#</a></h3>
+<div class="table"><table><thead><tr><th scope="col">Bit</th><th scope="col">Name</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td><code>0xC0</code></td><td>F</td><td>0 middle, 1 first, 2 last piece of a unit, 3 a whole unit</td></tr>
+<tr><td><code>0x20</code></td><td>OP</td><td>A 16-bit offset follows, counted from its own end to the end of this payload. Another payload may come after it</td></tr>
+<tr><td><code>0x10</code></td><td>S</td><td>Sync point: decoding can start here. The document says it only counts when F is 0 or 3, but hosts set it on first pieces too <span class="badge b-obs" title="Seen on the wire or in a running system by SoftSled2">Observed</span></td></tr>
+<tr><td><code>0x08</code></td><td>D1</td><td>Something is missing before this</td></tr>
+<tr><td><code>0x04</code></td><td>D2</td><td>This can be dropped</td></tr>
+<tr><td><code>0x02</code></td><td>E</td><td>Encrypted</td></tr>
+<tr><td><code>0x01</code></td><td>B3P</td><td>The third group follows</td></tr>
+</tbody></table></div>
+<h3 id="third-times-and-extensions">Third: times and extensions <a class="anchor" href="#third-times-and-extensions" aria-label="Link to Third: times and extensions">#</a></h3>
+<div class="table"><table><thead><tr><th scope="col">Bit</th><th scope="col">Name</th><th scope="col">When set</th></tr></thead><tbody>
+<tr><td><code>0x80</code></td><td>D3</td><td>A 32-bit decoding time follows</td></tr>
+<tr><td><code>0x40</code></td><td>P</td><td>A 32-bit presentation time follows</td></tr>
+<tr><td><code>0x20</code></td><td>N</td><td>A 64-bit NPT follows, in units of the RTP clock</td></tr>
+<tr><td><code>0x10</code> to <code>0x02</code></td><td>R6–R9</td><td>Reserved. A 32-bit field for each</td></tr>
+<tr><td><code>0x01</code></td><td>X</td><td>Extensions follow</td></tr>
+</tbody></table></div>
+<p>An extension is a byte with its type (low 7 bits, <code>0x80</code> marks the last one), a byte with its length, and the data.</p>
+<h2 id="which-time-to-use">Which time to use <a class="anchor" href="#which-time-to-use" aria-label="Link to Which time to use">#</a></h2>
+<p><span class="badge b-obs" title="Seen on the wire or in a running system by SoftSled2">Observed</span> There are up to four times in a packet, and only one is good for keeping sound and picture together.</p>
+<div class="table"><table><thead><tr><th scope="col">Source</th><th scope="col">Use it?</th></tr></thead><tbody>
+<tr><td><strong>Extension type 4</strong></td><td><strong>Yes.</strong> The first 8 bytes are the presentation time in units of 100 ns, <strong>little-endian</strong>, on one clock for both streams. It was on every unit we saw</td></tr>
+<tr><td>NPT</td><td>As a fallback. The position in the content, in units of the RTP clock: milliseconds for <code>x-wmf-pf</code></td></tr>
+<tr><td>RTP time stamp</td><td>No: it’s when the data was sent, not when to show it</td></tr>
+<tr><td>Send time (ST)</td><td>No</td></tr>
+</tbody></table></div>
+<h2 id="a-real-packet">A real packet <a class="anchor" href="#a-real-packet" aria-label="Link to A real packet">#</a></h2>
+<p><span class="badge b-obs" title="Seen on the wire or in a running system by SoftSled2">Observed</span> The first piece of an H.264 key frame, after the RTP header:</p>
+<div class="code"><span class="lang">hex</span><pre tabindex="0"><code>C1                                      ST, CP, second group follows
+00 8D FD 5C                             send time
+00 00 24 40 AD 83 CA 24  00 8D FD 5C    NTP and RTP time
+59                                      first piece, sync point, discontinuity, third group follows
+21                                      NPT and extensions follow
+00 00 00 00 00 00 10 90                 NPT: 4,240 ms
+84 09                                   last extension, type 4, 9 bytes
+00 F9 86 02 00 00 00 00  01             42,400,000 × 100 ns = 4.24 s
+00 00 00 01 09 10                       H.264: access unit delimiter
+...
+00 00 00 01 27 64 00 1F ...             H.264: SPS, High profile, level 3.1</code></pre></div>
+<p>Both clocks say 4.24 seconds. The next piece of the same picture has <code>18</code> in the second group: middle, sync point, discontinuity.</p>
+<h2 id="putting-it-together">Putting it together <a class="anchor" href="#putting-it-together" aria-label="Link to Putting it together">#</a></h2>
+<ol><li>Sort by sequence number, and drop what is older than the last <code>RTP-Info</code>.</li><li>Collect pieces from F = 1 to F = 2. F = 3 is a unit by itself.</li><li>With OP, there may be another payload in the same packet, after the given offset. It has its own header, which starts at the <strong>second</strong> group.</li><li>If a piece is missing, throw the whole unit away. For video, skip to the next unit with S.</li><li>Take the time from the first piece.</li></ol>
+<h2 id="retransmission">Retransmission <a class="anchor" href="#retransmission" aria-label="Link to Retransmission">#</a></h2>
+<p><span class="badge b-obs" title="Seen on the wire or in a running system by SoftSled2">Observed</span> The SDP offers <code>nack</code> feedback and <code>rtx</code> payload types, and says the host keeps packets for 20 seconds. If that follows RFC 4585 and RFC 4588 <span class="badge b-inf" title="Our best explanation, not confirmed">Inferred</span>, you name the lost sequence numbers, and the packets come again with the <code>rtx</code> payload type and the original sequence number in the first two bytes. SoftSled2 doesn’t use it, so we haven’t seen it work.</p>
+<h2 id="rtcp">RTCP <a class="anchor" href="#rtcp" aria-label="Link to RTCP">#</a></h2>
+<p><span class="badge b-obs" title="Seen on the wire or in a running system by SoftSled2">Observed</span> About every 100 ms, send one compound packet for each stream: receiver report, SDES with a CNAME, and a buffer fullness report. Use the <code>rtcp-fb-ssrc</code> from <a href="../media/rtsp.html#setup">SETUP</a> as the sender. The host sends no sender reports, so there’s nothing to synchronise with there.</p>
+<h2 id="buffer-fullness-reports">Buffer fullness reports <a class="anchor" href="#buffer-fullness-reports" aria-label="Link to Buffer fullness reports">#</a></h2>
+<p><span class="badge b-obs" title="Seen on the wire or in a running system by SoftSled2">Observed</span> The host sends as fast as your buffer allows, and knows that only from this report. The format was worked out from a capture of an Xbox 360. <strong>A constant isn’t enough:</strong> the Xbox reports how full each buffer really is, close to the target for sound and 3,200 to 4,200 ms for video. SoftSled2 sends the real value for sound. For video it gets by with a value that climbs to the target.</p>
+<p>40 bytes, big-endian:</p>
+<div class="table"><table><thead><tr><th scope="col">Offset</th><th scope="col">Size</th><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody>
+<tr><td>0</td><td>1</td><td>Version, format</td><td><code>0x83</code></td></tr>
+<tr><td>1</td><td>1</td><td>Packet type</td><td>205, transport feedback</td></tr>
+<tr><td>2</td><td>2</td><td>Length</td><td>9</td></tr>
+<tr><td>4</td><td>4</td><td>Sender SSRC</td><td><code>rtcp-fb-ssrc</code></td></tr>
+<tr><td>8</td><td>4</td><td>Media SSRC</td><td><code>ssrc</code></td></tr>
+<tr><td>12</td><td>4</td><td>Unknown</td><td><code>0x044F5200</code> for audio, <code>0x17BD922B</code> for video</td></tr>
+<tr><td>16</td><td>4</td><td>Unknown</td><td><code>0x03E80000</code> for audio, <code>0x17700000</code> for video</td></tr>
+<tr><td>20</td><td>2</td><td>Buffer fill</td><td>Milliseconds</td></tr>
+<tr><td>22</td><td>2</td><td></td><td><code>0xFFFF</code></td></tr>
+<tr><td>24</td><td>2</td><td>Next sequence number expected</td><td></td></tr>
+<tr><td>26</td><td>2</td><td></td><td>0</td></tr>
+<tr><td>28</td><td>8</td><td></td><td>0</td></tr>
+<tr><td>36</td><td>2</td><td></td><td><code>0xFFFF</code></td></tr>
+<tr><td>38</td><td>2</td><td>Target buffer</td><td>Milliseconds, the same as <code>TD</code> in SETUP</td></tr>
+</tbody></table></div>
+<p>The Xbox varies the two unknown fields a little. These values, copied from it, work as constants. If you know what they mean, <a href="../differences.html">tell us</a>.</p>
+<nav class="pager" aria-label="Previous and next"><a href="../media/formats.html"><span>Previous</span>Formats and SDP</a><a class="next" href="../open/ssldcmd.html"><span>Next</span>SSLDCMD channel</a></nav>
+<footer><a href="../about.html">Sources and licence</a><br>A community reference, not affiliated with or endorsed by Microsoft. Windows, Windows Media Center and Xbox are trademarks of Microsoft Corporation.</footer>
+</main>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="d2"><a href="#the-payload-header">The payload header</a></li><li class="d3"><a href="#first-about-the-packet">First: about the packet</a></li><li class="d3"><a href="#second-about-the-piece-of-media">Second: about the piece of media</a></li><li class="d3"><a href="#third-times-and-extensions">Third: times and extensions</a></li><li class="d2"><a href="#which-time-to-use">Which time to use</a></li><li class="d2"><a href="#a-real-packet">A real packet</a></li><li class="d2"><a href="#putting-it-together">Putting it together</a></li><li class="d2"><a href="#retransmission">Retransmission</a></li><li class="d2"><a href="#rtcp">RTCP</a></li><li class="d2"><a href="#buffer-fullness-reports">Buffer fullness reports</a></li></ul></nav>
+</div>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

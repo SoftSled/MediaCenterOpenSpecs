@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Command codes and API values – Media Center Open Specs</title>
+<meta name="description" content="The numbers behind Media Center’s commands, special keys, pages and playback states.">
+<meta property="og:title" content="Command codes and API values">
+<meta property="og:description" content="The numbers behind Media Center’s commands, special keys, pages and playback states.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23050a16' stroke='%2338b6ff' stroke-width='2'/%3E%3Cpath d='M11 10.500h10M11 16h10M11 21.500h6' stroke='%236ee0ff' stroke-width='2.400' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button><a class="brand" href="../index.html"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="#38b6ff" stroke-width="2"/><path d="M11 10.500h10M11 16h10M11 21.500h6" stroke="#6ee0ff" stroke-width="2.200" stroke-linecap="round"/></svg><span>Media Center Open Specs</span></a>
+<div class="search"><input id="search" type="search" placeholder="Search the specs" aria-label="Search the specs" autocomplete="off"><kbd>/</kbd><div id="results" hidden></div></div></header>
+<div class="layout">
+<nav id="nav" aria-label="Pages"><div class="group"><h2>Start</h2><ul><li><a href="../index.html">Home</a></li></ul></div><div class="group"><h2>Reference</h2><ul><li><a href="../keybinds.html">Key bindings</a></li><li><a href="../reference/command-codes.html" aria-current="page">Command codes and API values</a></li></ul></div><div class="group"><h2>Extender protocols</h2><ul><li><a href="../protocols/index.html">Overview</a></li><li><a href="../protocols/ms-dslr.html">MS-DSLR: remoting</a></li><li><a href="../protocols/ms-dsmn.html">MS-DSMN: session</a></li><li><a href="../protocols/ms-dspa.html">MS-DSPA: properties</a></li><li><a href="../protocols/ms-dmct.html">MS-DMCT: media control</a></li><li><a href="../protocols/ms-dtag.html">MS-DTAG: pairing</a></li><li><a href="../protocols/ms-rxad.html">MS-RXAD: advertisement</a></li><li><a href="../protocols/ms-rrsp2.html">MS-RRSP2: rendering</a></li><li><a href="../protocols/fast-path.html">Fast-path video (0x0D)</a></li></ul></div><div class="group"><h2>Media streaming</h2><ul><li><a href="../media/rtsp.html">The RTSP session</a></li><li><a href="../media/formats.html">Formats and SDP</a></li><li><a href="../media/rtp.html">RTP packets and feedback</a></li></ul></div><div class="group"><h2>Open specs</h2><ul><li><a href="../open/ssldcmd.html">SSLDCMD channel</a></li><li><a href="../open/wmcaddon.html">.wmcaddon packages</a></li></ul></div><div class="group"><h2>About</h2><ul><li><a href="../differences.html">Differences and open questions</a></li><li><a href="../about.html">Sources and licence</a></li></ul></div></nav>
+<main id="main">
+<h1>Command codes and API values</h1>
+<p class="lead">The numbers behind Media Center’s commands, special keys, pages and playback states.</p>
+
+<p><span class="badge b-meta" title="Read from the type information in Media Center’s own assemblies">Metadata</span> All values on this page were read from the assemblies in Media Center 6.3 (Windows 8.1).</p>
+<h2 id="commandcode">CommandCode <a class="anchor" href="#commandcode" aria-label="Link to CommandCode">#</a></h2>
+<p><code>Microsoft.MediaCenter.UI.CommandCode</code>: what a button press becomes inside Media Center. MCML’s <code>ShortcutHandler</code> accepts a smaller set, marked in the last column.</p>
+<aside class="callout c-note"><p>These numbers aren’t the ids in the <a href="../keybinds.html#what-an-extender-sends">extender binding table</a>. Play is 4 here and 8 there.</p></aside>
+<div class="filter" data-for="commands"><input type="search" aria-label="Filter commands" placeholder="Filter commands"><span class="count" aria-live="polite"></span></div><div id="commands"><div class="table"><table><thead><tr><th scope="col">Value</th><th scope="col">Command</th><th scope="col">MCML <code>ShortcutHandler</code></th></tr></thead><tbody>
+<tr><td>0</td><td><code>None</code></td><td>Yes</td></tr>
+<tr><td>1</td><td><code>Guide</code></td><td></td></tr>
+<tr><td>2</td><td><code>ChannelUp</code></td><td>Yes</td></tr>
+<tr><td>2</td><td><code>PageUp</code></td><td>Yes</td></tr>
+<tr><td>3</td><td><code>ChannelDown</code></td><td>Yes</td></tr>
+<tr><td>3</td><td><code>PageDown</code></td><td>Yes</td></tr>
+<tr><td>4</td><td><code>Play</code></td><td>Yes</td></tr>
+<tr><td>5</td><td><code>Pause</code></td><td>Yes</td></tr>
+<tr><td>6</td><td><code>Record</code></td><td>Yes</td></tr>
+<tr><td>7</td><td><code>FF</code></td><td>Yes</td></tr>
+<tr><td>8</td><td><code>Rewind</code></td><td>Yes</td></tr>
+<tr><td>9</td><td><code>SkipForward</code></td><td>Yes</td></tr>
+<tr><td>10</td><td><code>SkipBack</code></td><td>Yes</td></tr>
+<tr><td>11</td><td><code>Stop</code></td><td>Yes</td></tr>
+<tr><td>12</td><td><code>Mute</code></td><td></td></tr>
+<tr><td>13</td><td><code>VolumeUp</code></td><td></td></tr>
+<tr><td>14</td><td><code>VolumeDown</code></td><td></td></tr>
+<tr><td>15</td><td><code>Details</code></td><td></td></tr>
+<tr><td>16</td><td><code>Back</code></td><td>Yes</td></tr>
+<tr><td>17</td><td><code>Home</code></td><td></td></tr>
+<tr><td>18</td><td><code>MyPictures</code></td><td></td></tr>
+<tr><td>19</td><td><code>LiveTV</code></td><td></td></tr>
+<tr><td>20</td><td><code>MyShows</code></td><td></td></tr>
+<tr><td>21</td><td><code>MyMusic</code></td><td></td></tr>
+<tr><td>22</td><td><code>DVDMenu</code></td><td>Yes</td></tr>
+<tr><td>23</td><td><code>MyVideos</code></td><td></td></tr>
+<tr><td>24</td><td><code>DVDAudio</code></td><td></td></tr>
+<tr><td>25</td><td><code>DVDSubtitles</code></td><td></td></tr>
+<tr><td>26</td><td><code>Clear</code></td><td>Yes</td></tr>
+<tr><td>27</td><td><code>MyTV</code></td><td></td></tr>
+<tr><td>28</td><td><code>Forward</code></td><td></td></tr>
+<tr><td>30</td><td><code>PlayPause</code></td><td>Yes</td></tr>
+<tr><td>31</td><td><code>GoToBeginning</code></td><td></td></tr>
+<tr><td>32</td><td><code>GoToEnd</code></td><td></td></tr>
+<tr><td>33</td><td><code>StartOfList</code></td><td></td></tr>
+<tr><td>34</td><td><code>EndOfList</code></td><td></td></tr>
+<tr><td>35</td><td><code>ClosedCaption</code></td><td></td></tr>
+<tr><td>36</td><td><code>Enter</code></td><td>Yes</td></tr>
+<tr><td>37</td><td><code>ToggleWindowMode</code></td><td></td></tr>
+<tr><td>38</td><td><code>RecordedTV</code></td><td></td></tr>
+<tr><td>39</td><td><code>Refresh</code></td><td></td></tr>
+<tr><td>40</td><td><code>DVDAngle</code></td><td></td></tr>
+<tr><td>41</td><td><code>Reload</code></td><td></td></tr>
+<tr><td>42</td><td><code>Print</code></td><td></td></tr>
+<tr><td>43</td><td><code>Console</code></td><td></td></tr>
+<tr><td>44</td><td><code>Kanji</code></td><td></td></tr>
+<tr><td>45</td><td><code>Kana</code></td><td></td></tr>
+<tr><td>46</td><td><code>MyRadio</code></td><td></td></tr>
+<tr><td>47</td><td><code>Copy</code></td><td></td></tr>
+<tr><td>48</td><td><code>Paste</code></td><td></td></tr>
+<tr><td>49</td><td><code>SearchGuide</code></td><td></td></tr>
+<tr><td>50</td><td><code>AdvanceZoomMode</code></td><td></td></tr>
+<tr><td>51</td><td><code>MyGames</code></td><td></td></tr>
+<tr><td>52</td><td><code>MorePrograms</code></td><td></td></tr>
+<tr><td>53</td><td><code>Interactive</code></td><td>Yes</td></tr>
+<tr><td>54</td><td><code>Red</code></td><td>Yes</td></tr>
+<tr><td>55</td><td><code>Green</code></td><td>Yes</td></tr>
+<tr><td>56</td><td><code>Yellow</code></td><td>Yes</td></tr>
+<tr><td>57</td><td><code>Blue</code></td><td>Yes</td></tr>
+<tr><td>58</td><td><code>MCEPower</code></td><td></td></tr>
+<tr><td>59</td><td><code>DesignMode</code></td><td></td></tr>
+<tr><td>60</td><td><code>ToBeRecorded</code></td><td></td></tr>
+<tr><td>61</td><td><code>Messenger</code></td><td></td></tr>
+<tr><td>62</td><td><code>Deprecated1</code></td><td></td></tr>
+<tr><td>63</td><td><code>Hangul</code></td><td></td></tr>
+<tr><td>64</td><td><code>Hanja</code></td><td></td></tr>
+<tr><td>65</td><td><code>PlayDisc</code></td><td></td></tr>
+<tr><td>66</td><td><code>ToggleLock</code></td><td></td></tr>
+<tr><td>67</td><td><code>SymphonyMessenger</code></td><td></td></tr>
+<tr><td>68</td><td><code>OnlineSpotlight</code></td><td></td></tr>
+<tr><td>69</td><td><code>OEMExtensibilityLaunch1</code></td><td></td></tr>
+<tr><td>70</td><td><code>Extender</code></td><td></td></tr>
+<tr><td>71</td><td><code>Minimize</code></td><td></td></tr>
+<tr><td>72</td><td><code>Close</code></td><td></td></tr>
+<tr><td>73</td><td><code>OEMExtensibility0</code></td><td>Yes</td></tr>
+<tr><td>74</td><td><code>OEMExtensibility1</code></td><td>Yes</td></tr>
+<tr><td>75</td><td><code>OEMExtensibility2</code></td><td>Yes</td></tr>
+<tr><td>76</td><td><code>OEMExtensibility3</code></td><td>Yes</td></tr>
+<tr><td>77</td><td><code>OEMExtensibility4</code></td><td>Yes</td></tr>
+<tr><td>78</td><td><code>OEMExtensibility5</code></td><td>Yes</td></tr>
+<tr><td>79</td><td><code>OEMExtensibility6</code></td><td>Yes</td></tr>
+<tr><td>80</td><td><code>OEMExtensibility7</code></td><td>Yes</td></tr>
+<tr><td>81</td><td><code>OEMExtensibility8</code></td><td>Yes</td></tr>
+<tr><td>82</td><td><code>OEMExtensibility9</code></td><td>Yes</td></tr>
+<tr><td>83</td><td><code>OEMExtensibility10</code></td><td>Yes</td></tr>
+<tr><td>84</td><td><code>OEMExtensibility11</code></td><td>Yes</td></tr>
+<tr><td>85</td><td><code>LogicalChannel</code></td><td></td></tr>
+<tr><td>86</td><td><code>AudioSelection</code></td><td></td></tr>
+<tr><td>87</td><td><code>Preset10</code></td><td></td></tr>
+<tr><td>88</td><td><code>Preset11</code></td><td></td></tr>
+<tr><td>89</td><td><code>Preset12</code></td><td></td></tr>
+<tr><td>90</td><td><code>Reveal</code></td><td>Yes</td></tr>
+<tr><td>91</td><td><code>Hold</code></td><td>Yes</td></tr>
+<tr><td>92</td><td><code>DIRECTVPrevious</code></td><td></td></tr>
+<tr><td>93</td><td><code>DIRECTVMenu</code></td><td></td></tr>
+<tr><td>94</td><td><code>DIRECTVActive</code></td><td></td></tr>
+<tr><td>95</td><td><code>DIRECTVRed</code></td><td></td></tr>
+<tr><td>96</td><td><code>DIRECTVGreen</code></td><td></td></tr>
+<tr><td>97</td><td><code>DIRECTVBlue</code></td><td></td></tr>
+<tr><td>98</td><td><code>DIRECTVYellow</code></td><td></td></tr>
+<tr><td>99</td><td><code>DIRECTVDash</code></td><td></td></tr>
+<tr><td>100</td><td><code>ToggleDebugOverlay</code></td><td></td></tr>
+<tr><td>101</td><td><code>SourceSwitch</code></td><td></td></tr>
+<tr><td>102</td><td><code>VideoSelection</code></td><td></td></tr>
+<tr><td>103</td><td><code>CampFF</code></td><td></td></tr>
+<tr><td>104</td><td><code>CampRewind</code></td><td></td></tr>
+<tr><td>105</td><td><code>TransportCaptioning</code></td><td></td></tr>
+</tbody></table></div></div>
+<h2 id="special-keys-in-html-add-ins">Special keys in HTML add-ins <a class="anchor" href="#special-keys-in-html-add-ins" aria-label="Link to Special keys in HTML add-ins">#</a></h2>
+<p><code>SpecialKeys</code> in <code>ehshell</code>: key codes an HTML page in Media Center receives for remote buttons that have no ordinary key.</p>
+<div class="table"><table><thead><tr><th scope="col">Button</th><th scope="col">Key code</th></tr></thead><tbody>
+<tr><td>More information</td><td>−100</td></tr>
+<tr><td>DVD menu</td><td>−101</td></tr>
+<tr><td>Fast forward</td><td>−102</td></tr>
+<tr><td>Record</td><td>−103</td></tr>
+<tr><td>Rewind</td><td>−104</td></tr>
+<tr><td>Live TV</td><td>−105</td></tr>
+<tr><td>My TV</td><td>−106</td></tr>
+<tr><td>Recorded TV</td><td>−107</td></tr>
+<tr><td>Guide</td><td>−108</td></tr>
+<tr><td>OEMExtensibility0 to 11</td><td>−110 to −121</td></tr>
+</tbody></table></div>
+<h2 id="pageid">PageId <a class="anchor" href="#pageid" aria-label="Link to PageId">#</a></h2>
+<p><code>Microsoft.MediaCenter.PageId</code>: where <code>MediaCenterEnvironment.NavigateToPage</code> can go.</p>
+<div class="table"><table><thead><tr><th scope="col">Value</th><th scope="col">Page</th><th scope="col">Value</th><th scope="col">Page</th></tr></thead><tbody>
+<tr><td>0</td><td><code>ExtensibilityUrl</code></td><td>12</td><td><code>MyTV</code></td></tr>
+<tr><td>1</td><td><code>FMRadio</code></td><td>13</td><td><code>MyVideos</code></td></tr>
+<tr><td>2</td><td><code>InternetRadio</code></td><td>14</td><td><code>PhotoDetails</code></td></tr>
+<tr><td>3</td><td><code>LiveTV</code></td><td>15</td><td><code>RecordedTV</code></td></tr>
+<tr><td>4</td><td><code>ManageDisks</code></td><td>16</td><td><code>RecorderStorageSettings</code></td></tr>
+<tr><td>5</td><td><code>MovieLibrary</code></td><td>17</td><td><code>ScheduledTVRecordings</code></td></tr>
+<tr><td>6</td><td><code>MorePrograms</code></td><td>18</td><td><code>Slideshow</code></td></tr>
+<tr><td>7</td><td><code>MusicAlbums</code></td><td>19</td><td><code>SlideshowSettings</code></td></tr>
+<tr><td>8</td><td><code>MusicArtists</code></td><td>20</td><td><code>Start</code></td></tr>
+<tr><td>9</td><td><code>MusicSongs</code></td><td>21</td><td><code>TVGuide</code></td></tr>
+<tr><td>10</td><td><code>MyMusic</code></td><td>22</td><td><code>Visualizations</code></td></tr>
+<tr><td>11</td><td><code>MyPictures</code></td><td>23</td><td><code>WebAddIn</code></td></tr>
+</tbody></table></div>
+<h2 id="mediatype">MediaType <a class="anchor" href="#mediatype" aria-label="Link to MediaType">#</a></h2>
+<div class="table"><table><thead><tr><th scope="col">Value</th><th scope="col">Name</th><th scope="col">Value</th><th scope="col">Name</th></tr></thead><tbody>
+<tr><td>−1</td><td><code>Unknown</code></td><td>4</td><td><code>Dvd</code></td></tr>
+<tr><td>0</td><td><code>TV</code></td><td>5</td><td><code>Dvr</code></td></tr>
+<tr><td>1</td><td><code>Audio</code></td><td>6</td><td><code>Datacast</code></td></tr>
+<tr><td>2</td><td><code>Video</code></td><td>7</td><td><code>MediaCollection</code></td></tr>
+<tr><td>3</td><td><code>Radio</code></td><td></td><td></td></tr>
+</tbody></table></div>
+<h2 id="playstate">PlayState <a class="anchor" href="#playstate" aria-label="Link to PlayState">#</a></h2>
+<div class="table"><table><thead><tr><th scope="col">Value</th><th scope="col">Name</th><th scope="col">Value</th><th scope="col">Name</th></tr></thead><tbody>
+<tr><td>0</td><td><code>Stopped</code></td><td>3</td><td><code>Buffering</code></td></tr>
+<tr><td>1</td><td><code>Paused</code></td><td>4</td><td><code>Finished</code></td></tr>
+<tr><td>2</td><td><code>Playing</code></td><td>5</td><td><code>Undefined</code></td></tr>
+</tbody></table></div>
+<h2 id="dialogs">Dialogs <a class="anchor" href="#dialogs" aria-label="Link to Dialogs">#</a></h2>
+<div class="table"><table><thead><tr><th scope="col"><code>DialogButtons</code> (flags)</th><th scope="col"></th><th scope="col"><code>DialogResult</code></th><th scope="col"></th></tr></thead><tbody>
+<tr><td>0</td><td><code>None</code></td><td>0</td><td><code>Ok</code></td></tr>
+<tr><td>1</td><td><code>Ok</code></td><td>1</td><td><code>Cancel</code></td></tr>
+<tr><td>2</td><td><code>Cancel</code></td><td>2</td><td><code>Yes</code></td></tr>
+<tr><td>4</td><td><code>Yes</code></td><td>3</td><td><code>No</code></td></tr>
+<tr><td>8</td><td><code>No</code></td><td>4</td><td><code>Closed</code></td></tr>
+<tr><td></td><td></td><td>5</td><td><code>Timeout</code></td></tr>
+<tr><td></td><td></td><td>6</td><td><code>Active</code></td></tr>
+</tbody></table></div>
+<aside class="callout c-warn"><p>The two don’t line up. Comparing a <code>DialogResult</code> with a <code>DialogButtons</code> value compiles after a cast and is wrong for every button.</p></aside>
+<h2 id="mediaitemplaybackcapabilities">MediaItemPlaybackCapabilities <a class="anchor" href="#mediaitemplaybackcapabilities" aria-label="Link to MediaItemPlaybackCapabilities">#</a></h2>
+<p>Flags: <code>AllowFastForward</code> 1, <code>AllowRewind</code> 2, <code>AllowSeekForward</code> 4, <code>AllowSeekBack</code> 8, <code>AllowNext</code> 16, <code>AllowPrevious</code> 32, <code>All</code> 63.</p>
+<nav class="pager" aria-label="Previous and next"><a href="../keybinds.html"><span>Previous</span>Key bindings</a><a class="next" href="../protocols/index.html"><span>Next</span>Overview</a></nav>
+<footer><a href="../about.html">Sources and licence</a><br>A community reference, not affiliated with or endorsed by Microsoft. Windows, Windows Media Center and Xbox are trademarks of Microsoft Corporation.</footer>
+</main>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="d2"><a href="#commandcode">CommandCode</a></li><li class="d2"><a href="#special-keys-in-html-add-ins">Special keys in HTML add-ins</a></li><li class="d2"><a href="#pageid">PageId</a></li><li class="d2"><a href="#mediatype">MediaType</a></li><li class="d2"><a href="#playstate">PlayState</a></li><li class="d2"><a href="#dialogs">Dialogs</a></li><li class="d2"><a href="#mediaitemplaybackcapabilities">MediaItemPlaybackCapabilities</a></li></ul></nav>
+</div>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

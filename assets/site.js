@@ -8,7 +8,7 @@
   $$('.filter').forEach(function (f) {
     var box = document.getElementById(f.dataset.for), input = $('input', f), count = $('.count', f), area = '';
     function apply() {
-      var words = input.value.toLowerCase().split(/[\s+]+/).filter(Boolean), shown = 0, rows = $$('tbody tr', box);
+      var words = input.value.toLowerCase().split(/\s+/).filter(Boolean), shown = 0, rows = $$('tbody tr', box);
       rows.forEach(function (r) {
         var text = r.textContent.toLowerCase();
         r.hidden = !(words.every(function (w) { return text.indexOf(w) >= 0; }) && (!area || r.dataset.area === area));

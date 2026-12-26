@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSLDCMD: a channel for add-ins – Media Center Open Specs</title>
+<meta name="description" content="A small text protocol between a Media Center add-in and the SoftSled extender showing it: read and change its settings, launch its apps, hear what’s playing.">
+<meta property="og:title" content="SSLDCMD: a channel for add-ins">
+<meta property="og:description" content="A small text protocol between a Media Center add-in and the SoftSled extender showing it: read and change its settings, launch its apps, hear what’s playing.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23050a16' stroke='%2338b6ff' stroke-width='2'/%3E%3Cpath d='M11 10.500h10M11 16h10M11 21.500h6' stroke='%236ee0ff' stroke-width='2.400' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button><a class="brand" href="../index.html"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="#38b6ff" stroke-width="2"/><path d="M11 10.500h10M11 16h10M11 21.500h6" stroke="#6ee0ff" stroke-width="2.200" stroke-linecap="round"/></svg><span>Media Center Open Specs</span></a>
+<div class="search"><input id="search" type="search" placeholder="Search the specs" aria-label="Search the specs" autocomplete="off"><kbd>/</kbd><div id="results" hidden></div></div></header>
+<div class="layout">
+<nav id="nav" aria-label="Pages"><div class="group"><h2>Start</h2><ul><li><a href="../index.html">Home</a></li></ul></div><div class="group"><h2>Reference</h2><ul><li><a href="../keybinds.html">Key bindings</a></li><li><a href="../reference/command-codes.html">Command codes and API values</a></li></ul></div><div class="group"><h2>Extender protocols</h2><ul><li><a href="../protocols/index.html">Overview</a></li><li><a href="../protocols/ms-dslr.html">MS-DSLR: remoting</a></li><li><a href="../protocols/ms-dsmn.html">MS-DSMN: session</a></li><li><a href="../protocols/ms-dspa.html">MS-DSPA: properties</a></li><li><a href="../protocols/ms-dmct.html">MS-DMCT: media control</a></li><li><a href="../protocols/ms-dtag.html">MS-DTAG: pairing</a></li><li><a href="../protocols/ms-rxad.html">MS-RXAD: advertisement</a></li><li><a href="../protocols/ms-rrsp2.html">MS-RRSP2: rendering</a></li><li><a href="../protocols/fast-path.html">Fast-path video (0x0D)</a></li></ul></div><div class="group"><h2>Media streaming</h2><ul><li><a href="../media/rtsp.html">The RTSP session</a></li><li><a href="../media/formats.html">Formats and SDP</a></li><li><a href="../media/rtp.html">RTP packets and feedback</a></li></ul></div><div class="group"><h2>Open specs</h2><ul><li><a href="../open/ssldcmd.html" aria-current="page">SSLDCMD channel</a></li><li><a href="../open/wmcaddon.html">.wmcaddon packages</a></li></ul></div><div class="group"><h2>About</h2><ul><li><a href="../differences.html">Differences and open questions</a></li><li><a href="../about.html">Sources and licence</a></li></ul></div></nav>
+<main id="main">
+<h1>SSLDCMD: a channel for add-ins</h1>
+<p class="lead">A small text protocol between a Media Center add-in and the SoftSled extender showing it: read and change its settings, launch its apps, hear what’s playing.</p>
+
+<p><span class="badge b-open" title="Designed by this community">Open spec</span> Version 1. Discovery (<code>hello</code>, <code>ping</code>), reading settings (<code>get</code>) and apps (<code>apps</code>, <code>tile</code>, <code>app.launch</code>) are <span class="badge b-live" title="Implemented and in use">Implemented</span> in <a href="https://github.com/L2N6H5B3/SoftSled2">SoftSled2</a>. Everything else is <span class="badge b-design" title="Specified, not implemented yet">Design</span>, and may still change.</p>
+<p>An add-in runs on the host, but the person using it sits at an extender. SSLDCMD lets the add-in find out what that extender is and work with it, for instance to offer a “sound delay” slider that does something.</p>
+<h2 id="finding-out-whether-it-s-there">Finding out whether it’s there <a class="anchor" href="#finding-out-whether-it-s-there" aria-label="Link to Finding out whether it’s there">#</a></h2>
+<p>SSLDCMD is a static RDP virtual channel called <code>SSLDCMD</code>. The client offers it, and code in the session opens it:</p>
+<div class="code"><span class="lang">csharp</span><pre tabindex="0"><code>IntPtr channel = WTSVirtualChannelOpen(WTS_CURRENT_SERVER_HANDLE, WTS_CURRENT_SESSION, &quot;SSLDCMD&quot;);</code></pre></div>
+<p>If that fails with error 1, the session isn’t a SoftSled client: it’s the PC’s own screen or another kind of extender. Hide everything that needs the channel.</p>
+<p>If it opens, send <code>hello</code> and look at the answer before using anything else.</p>
+<h2 id="frames">Frames <a class="anchor" href="#frames" aria-label="Link to Frames">#</a></h2>
+<p>A 16-byte header, <strong>little-endian</strong>, then the body.</p>
+<div class="table"><table><thead><tr><th scope="col">Offset</th><th scope="col">Size</th><th scope="col">Field</th><th scope="col"></th></tr></thead><tbody>
+<tr><td>0</td><td>4</td><td>Magic</td><td><code>SSLD</code> in ASCII</td></tr>
+<tr><td>4</td><td>1</td><td>Version</td><td>1</td></tr>
+<tr><td>5</td><td>1</td><td>Type</td><td>1 request, 2 response, 3 event</td></tr>
+<tr><td>6</td><td>2</td><td>Flags</td><td>0</td></tr>
+<tr><td>8</td><td>4</td><td>Request id</td><td>Chosen by the sender of the request, repeated in the response. 0 for events</td></tr>
+<tr><td>12</td><td>4</td><td>Body length</td><td></td></tr>
+<tr><td>16</td><td></td><td>Body</td><td></td></tr>
+</tbody></table></div>
+<ul><li>At most 64 KiB, header included.</li><li>A read from the channel returns up to 1,600 bytes, which can be part of a message or more than one. Collect bytes and split them by length.</li><li>If the magic isn’t where it should be, look for the next <code>SSLD</code> and carry on from there.</li></ul>
+<p>A <code>ping</code> with request id 1:</p>
+<div class="code"><span class="lang">hex</span><pre tabindex="0"><code>53 53 4C 44  01  01  00 00  01 00 00 00  04 00 00 00  70 69 6E 67</code></pre></div>
+<h2 id="body">Body <a class="anchor" href="#body" aria-label="Link to Body">#</a></h2>
+<p>UTF-8 text, in lines separated by <code>\n</code>. The first line says what it is, and the rest are <code>key=value</code>.</p>
+<div class="table"><table><thead><tr><th scope="col">Type</th><th scope="col">First line</th></tr></thead><tbody>
+<tr><td>Request</td><td>Name of the command</td></tr>
+<tr><td>Response</td><td><code>ok</code>, or <code>error &lt;code&gt; &lt;message&gt;</code></td></tr>
+<tr><td>Event</td><td>Name of the event</td></tr>
+</tbody></table></div>
+<ul><li>Values can’t contain line breaks. Everything after the first <code>=</code> is the value.</li><li>Keys are the same in upper and lower case.</li><li>Ignore keys you don’t know.</li></ul>
+<p>A request:</p>
+<div class="code"><span class="lang">text</span><pre tabindex="0"><code>get
+keys=avsync.trimms,display.fullscreen</code></pre></div>
+<p>And its response:</p>
+<div class="code"><span class="lang">text</span><pre tabindex="0"><code>ok
+avsync.trimms=-40
+display.fullscreen=true</code></pre></div>
+<h2 id="commands">Commands <a class="anchor" href="#commands" aria-label="Link to Commands">#</a></h2>
+<div class="table"><table><thead><tr><th scope="col">Command</th><th scope="col">Arguments</th><th scope="col">Answer</th><th scope="col"></th></tr></thead><tbody>
+<tr><td><code>hello</code></td><td><code>protocol</code>, <code>app</code></td><td><code>protocol</code>, <code>product</code>, <code>version</code>, <code>arch</code>, and lists: <code>commands</code>, <code>actions</code>, <code>settings</code>, <code>events</code></td><td><span class="badge b-live" title="Implemented and in use">Implemented</span></td></tr>
+<tr><td><code>ping</code></td><td></td><td></td><td><span class="badge b-live" title="Implemented and in use">Implemented</span></td></tr>
+<tr><td><code>get</code></td><td><code>keys</code>, separated by commas. Leave it out for everything</td><td>Each key with its value</td><td><span class="badge b-live" title="Implemented and in use">Implemented</span></td></tr>
+<tr><td><code>apps</code></td><td></td><td><code>count</code>, <code>app.&lt;i&gt;.id</code>, <code>.name</code>, <code>.fav</code>, <code>.tile</code>, and <code>running</code></td><td><span class="badge b-live" title="Implemented and in use">Implemented</span></td></tr>
+<tr><td><code>tile</code></td><td><code>id</code> (or <code>_all</code>), <code>variant</code> (<code>focus</code> or <code>inactive</code>), <code>offset</code></td><td><code>hash</code>, <code>total</code>, <code>offset</code>, <code>data</code></td><td><span class="badge b-live" title="Implemented and in use">Implemented</span></td></tr>
+<tr><td><code>action</code></td><td><code>name</code>, and what the action needs</td><td>Depends on the action</td><td>Partly <span class="badge b-live" title="Implemented and in use">Implemented</span></td></tr>
+<tr><td><code>set</code></td><td>One or more settings</td><td>Each setting’s new value, and <code>&lt;key&gt;.applied</code></td><td><span class="badge b-design" title="Specified, not implemented yet">Design</span></td></tr>
+<tr><td><code>subscribe</code></td><td><code>events</code>, separated by commas. Empty to stop</td><td><code>events</code>: the ones you get</td><td><span class="badge b-design" title="Specified, not implemented yet">Design</span></td></tr>
+</tbody></table></div>
+<p><strong><code>hello</code> decides what you may use.</strong> The lists name exactly what this client can do. Check them, not the version number.</p>
+<p><strong><code>tile</code></strong> brings an app’s picture, a PNG of 640×360, in pieces: ask again with a higher <code>offset</code> until you have <code>total</code> bytes. <code>data</code> is Base64 of at most 12 KiB. Keep the picture under its <code>hash</code>, and fetch it again only when that changes.</p>
+<p><strong><code>set</code></strong> takes all the settings or none: with one bad value nothing changes, and <code>key</code> in the error says which it was. <code>applied</code> says when it takes effect: <code>now</code>, <code>nextmedia</code> or <code>reconnect</code>.</p>
+<h3 id="actions">Actions <a class="anchor" href="#actions" aria-label="Link to Actions">#</a></h3>
+<div class="table"><table><thead><tr><th scope="col">Action</th><th scope="col">Arguments</th><th scope="col"></th></tr></thead><tbody>
+<tr><td><code>app.launch</code></td><td><code>id</code>. Answers with <code>name</code> and <code>pid</code>, which is 0 if the client can’t follow it, for instance with a web address</td><td><span class="badge b-live" title="Implemented and in use">Implemented</span></td></tr>
+<tr><td><code>avsync.nudge</code></td><td><code>deltams</code>. Answers with <code>avsync.trimms</code></td><td><span class="badge b-design" title="Specified, not implemented yet">Design</span></td></tr>
+<tr><td><code>display.togglefullscreen</code></td><td></td><td><span class="badge b-design" title="Specified, not implemented yet">Design</span></td></tr>
+<tr><td><code>osd.message</code></td><td><code>text</code>, <code>ms</code> (3,000 unless given, at most 10,000)</td><td><span class="badge b-design" title="Specified, not implemented yet">Design</span></td></tr>
+<tr><td><code>diag.mark</code></td><td><code>text</code>, to put in the log</td><td><span class="badge b-design" title="Specified, not implemented yet">Design</span></td></tr>
+</tbody></table></div>
+<h2 id="settings">Settings <a class="anchor" href="#settings" aria-label="Link to Settings">#</a></h2>
+<p>Which of these can be read today is in the last column. Writing them is <span class="badge b-design" title="Specified, not implemented yet">Design</span>.</p>
+<div class="table"><table><thead><tr><th scope="col">Key</th><th scope="col">Values</th><th scope="col">Write</th><th scope="col">Takes effect</th><th scope="col">Read</th></tr></thead><tbody>
+<tr><td><code>avsync.trimms</code></td><td>−3000 to 3000. Starts again at each new item</td><td>Yes</td><td><code>now</code></td><td><span class="badge b-live" title="Implemented and in use">Implemented</span></td></tr>
+<tr><td><code>avsync.baselinems</code></td><td>−3000 to 3000</td><td>Yes</td><td><code>nextmedia</code></td><td><span class="badge b-live" title="Implemented and in use">Implemented</span></td></tr>
+<tr><td><code>avsync.contentoffsetms</code></td><td>Milliseconds</td><td></td><td></td><td><span class="badge b-design" title="Specified, not implemented yet">Design</span></td></tr>
+<tr><td><code>video.jitterbufferms</code></td><td>0 to 2000</td><td>Yes</td><td><code>nextmedia</code></td><td><span class="badge b-live" title="Implemented and in use">Implemented</span></td></tr>
+<tr><td><code>video.zoom</code></td><td><code>auto</code>, <code>normal</code>, <code>stretchsides</code>, <code>stretchtopbottom</code>, <code>dynamic</code></td><td>Yes</td><td><code>now</code></td><td><span class="badge b-design" title="Specified, not implemented yet">Design</span></td></tr>
+<tr><td><code>video.acceleration3d</code></td><td><code>true</code>, <code>false</code></td><td>Yes</td><td><code>reconnect</code></td><td><span class="badge b-live" title="Implemented and in use">Implemented</span></td></tr>
+<tr><td><code>display.fullscreen</code></td><td><code>true</code>, <code>false</code></td><td>Yes</td><td><code>now</code></td><td><span class="badge b-live" title="Implemented and in use">Implemented</span></td></tr>
+<tr><td><code>display.overscan</code></td><td><code>true</code>, <code>false</code></td><td>Yes</td><td><code>now</code> or <code>reconnect</code></td><td><span class="badge b-live" title="Implemented and in use">Implemented</span></td></tr>
+<tr><td><code>audio.uisounds</code></td><td><code>true</code>, <code>false</code></td><td>Yes</td><td><code>now</code></td><td><span class="badge b-live" title="Implemented and in use">Implemented</span></td></tr>
+<tr><td><code>playback.state</code></td><td><code>idle</code>, <code>playing</code>, <code>paused</code></td><td></td><td></td><td><span class="badge b-live" title="Implemented and in use">Implemented</span></td></tr>
+<tr><td><code>playback.codec</code>, <code>playback.fps</code></td><td></td><td></td><td></td><td><span class="badge b-design" title="Specified, not implemented yet">Design</span></td></tr>
+<tr><td><code>session.resolution</code></td><td><code>1920x1080</code></td><td></td><td></td><td><span class="badge b-live" title="Implemented and in use">Implemented</span></td></tr>
+<tr><td><code>app.running</code></td><td>Id of the app</td><td></td><td></td><td><span class="badge b-live" title="Implemented and in use">Implemented</span></td></tr>
+</tbody></table></div>
+<p>Reading a playback setting while nothing is playing gives an empty value, not an error.</p>
+<h2 id="events">Events <a class="anchor" href="#events" aria-label="Link to Events">#</a></h2>
+<p><span class="badge b-design" title="Specified, not implemented yet">Design</span> After <code>subscribe</code>, the client sends these without being asked.</p>
+<div class="table"><table><thead><tr><th scope="col">Event</th><th scope="col">Keys</th></tr></thead><tbody>
+<tr><td><code>playback.changed</code></td><td><code>playback.state</code>, <code>playback.codec</code>, <code>playback.fps</code></td></tr>
+<tr><td><code>avsync.changed</code></td><td><code>avsync.trimms</code></td></tr>
+<tr><td><code>video.zoomchanged</code></td><td><code>video.zoom</code>, <code>wmc</code> (the mode Media Center chose)</td></tr>
+<tr><td><code>setting.changed</code></td><td><code>key</code>, <code>value</code></td></tr>
+</tbody></table></div>
+<h2 id="errors">Errors <a class="anchor" href="#errors" aria-label="Link to Errors">#</a></h2>
+<div class="table"><table><thead><tr><th scope="col">Code</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td>1</td><td>Unknown command or action</td></tr>
+<tr><td>2</td><td>Unknown key</td></tr>
+<tr><td>3</td><td>Bad value</td></tr>
+<tr><td>4</td><td>Not available now</td></tr>
+<tr><td>5</td><td>Read only</td></tr>
+<tr><td>6</td><td>Bad version or frame</td></tr>
+<tr><td>7</td><td>Busy: more than 200 requests a second, or another app is in front</td></tr>
+<tr><td>9</td><td>Internal error</td></tr>
+</tbody></table></div>
+<p>Launching an app gives 3 for an id that doesn’t exist, 4 if it can’t be started and 7 if another app is already in front.</p>
+<h2 id="rules">Rules <a class="anchor" href="#rules" aria-label="Link to Rules">#</a></h2>
+<p><strong>Versions.</strong> New commands, keys, events and list entries don’t change the version. The number goes up only when something that exists changes its meaning. <code>hello</code> is answered with the highest version both sides know.</p>
+<p><strong>Safety.</strong> Any program in the session can open the channel, so a client offers only what’s in its list. Apps are launched by id, never by a path or command line, and nothing gives access to files, credentials or the pairing.</p>
+<h2 id="advice-from-building-it">Advice from building it <a class="anchor" href="#advice-from-building-it" aria-label="Link to Advice from building it">#</a></h2>
+<ul><li>Let one program at a time read the channel. SoftSled’s tools use the mutex <code>Local\SoftSled.SSLDCMD</code>.</li><li>Keep responses under about 32 KiB. Windows 7 hosts lose larger ones, whatever the frame limit says.</li><li><code>Microsoft.MediaCenter</code> add-ins run on .NET 3.5, so SoftSled2 keeps its framing code in C# 3: <a href="https://github.com/L2N6H5B3/SoftSled2">SsldProtocol.cs</a> can be compiled into an add-in as it is.</li></ul>
+<nav class="pager" aria-label="Previous and next"><a href="../media/rtp.html"><span>Previous</span>RTP packets and feedback</a><a class="next" href="../open/wmcaddon.html"><span>Next</span>.wmcaddon packages</a></nav>
+<footer><a href="../about.html">Sources and licence</a><br>A community reference, not affiliated with or endorsed by Microsoft. Windows, Windows Media Center and Xbox are trademarks of Microsoft Corporation.</footer>
+</main>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="d2"><a href="#finding-out-whether-it-s-there">Finding out whether it’s there</a></li><li class="d2"><a href="#frames">Frames</a></li><li class="d2"><a href="#body">Body</a></li><li class="d2"><a href="#commands">Commands</a></li><li class="d3"><a href="#actions">Actions</a></li><li class="d2"><a href="#settings">Settings</a></li><li class="d2"><a href="#events">Events</a></li><li class="d2"><a href="#errors">Errors</a></li><li class="d2"><a href="#rules">Rules</a></li><li class="d2"><a href="#advice-from-building-it">Advice from building it</a></li></ul></nav>
+</div>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

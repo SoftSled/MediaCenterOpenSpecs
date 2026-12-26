@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MS-RXAD: Remote Experience Advertisement – Media Center Open Specs</title>
+<meta name="description" content="The host tells a paired extender where to connect and which account to use, or tells it to stay away.">
+<meta property="og:title" content="MS-RXAD: Remote Experience Advertisement">
+<meta property="og:description" content="The host tells a paired extender where to connect and which account to use, or tells it to stay away.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23050a16' stroke='%2338b6ff' stroke-width='2'/%3E%3Cpath d='M11 10.500h10M11 16h10M11 21.500h6' stroke='%236ee0ff' stroke-width='2.400' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button><a class="brand" href="../index.html"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="#38b6ff" stroke-width="2"/><path d="M11 10.500h10M11 16h10M11 21.500h6" stroke="#6ee0ff" stroke-width="2.200" stroke-linecap="round"/></svg><span>Media Center Open Specs</span></a>
+<div class="search"><input id="search" type="search" placeholder="Search the specs" aria-label="Search the specs" autocomplete="off"><kbd>/</kbd><div id="results" hidden></div></div></header>
+<div class="layout">
+<nav id="nav" aria-label="Pages"><div class="group"><h2>Start</h2><ul><li><a href="../index.html">Home</a></li></ul></div><div class="group"><h2>Reference</h2><ul><li><a href="../keybinds.html">Key bindings</a></li><li><a href="../reference/command-codes.html">Command codes and API values</a></li></ul></div><div class="group"><h2>Extender protocols</h2><ul><li><a href="../protocols/index.html">Overview</a></li><li><a href="../protocols/ms-dslr.html">MS-DSLR: remoting</a></li><li><a href="../protocols/ms-dsmn.html">MS-DSMN: session</a></li><li><a href="../protocols/ms-dspa.html">MS-DSPA: properties</a></li><li><a href="../protocols/ms-dmct.html">MS-DMCT: media control</a></li><li><a href="../protocols/ms-dtag.html">MS-DTAG: pairing</a></li><li><a href="../protocols/ms-rxad.html" aria-current="page">MS-RXAD: advertisement</a></li><li><a href="../protocols/ms-rrsp2.html">MS-RRSP2: rendering</a></li><li><a href="../protocols/fast-path.html">Fast-path video (0x0D)</a></li></ul></div><div class="group"><h2>Media streaming</h2><ul><li><a href="../media/rtsp.html">The RTSP session</a></li><li><a href="../media/formats.html">Formats and SDP</a></li><li><a href="../media/rtp.html">RTP packets and feedback</a></li></ul></div><div class="group"><h2>Open specs</h2><ul><li><a href="../open/ssldcmd.html">SSLDCMD channel</a></li><li><a href="../open/wmcaddon.html">.wmcaddon packages</a></li></ul></div><div class="group"><h2>About</h2><ul><li><a href="../differences.html">Differences and open questions</a></li><li><a href="../about.html">Sources and licence</a></li></ul></div></nav>
+<main id="main">
+<h1>MS-RXAD: Remote Experience Advertisement</h1>
+<p class="lead">The host tells a paired extender where to connect and which account to use, or tells it to stay away.</p>
+<p class="official"><span class="dim">Official document</span> <a href="https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-rxad/c0216e1a-e47e-4944-b7c7-b9011b6dab3f">[MS-RXAD]: Remote Experience Advertisement Protocol</a> <span class="dim">revision 3.0, 1 June 2017</span></p>
+<p>Another UPnP service on the extender, called by the host.</p>
+<div class="table"><table><thead><tr><th scope="col"></th><th scope="col"></th></tr></thead><tbody>
+<tr><td>Service type</td><td><code>urn:schemas-microsoft-com:service:msremotedexperience:1</code></td></tr>
+<tr><td>Service id</td><td><code>urn:schemas-microsoft-com:serviceId:MSRX</code> <span class="badge b-obs" title="Seen on the wire or in a running system by SoftSled2">Observed</span></td></tr>
+</tbody></table></div>
+<h2 id="acquirenonce">AcquireNonce <a class="anchor" href="#acquirenonce" aria-label="Link to AcquireNonce">#</a></h2>
+<p><span class="badge b-ms" title="Documented by Microsoft">Microsoft</span> Every other call needs a fresh nonce, which works once.</p>
+<div class="table"><table><thead><tr><th scope="col">Direction</th><th scope="col">Argument</th><th scope="col"></th></tr></thead><tbody>
+<tr><td>In</td><td><code>HostId</code></td><td></td></tr>
+<tr><td>Out</td><td><code>Nonce</code></td><td>A 32-bit number</td></tr>
+<tr><td>Out</td><td><code>SupportedSignatureAlgorithms</code></td><td>Separated by spaces, for example <code>rSASSA-PSS-Default-Identifier</code></td></tr>
+<tr><td>Out</td><td><code>AttachCertificate</code></td><td>Whether the host should send its certificate along</td></tr>
+</tbody></table></div>
+<h2 id="advertise">Advertise <a class="anchor" href="#advertise" aria-label="Link to Advertise">#</a></h2>
+<p><span class="badge b-ms" title="Documented by Microsoft">Microsoft</span> “You can connect now.”</p>
+<div class="table"><table><thead><tr><th scope="col">Argument</th><th scope="col">Content</th></tr></thead><tbody>
+<tr><td><code>Nonce</code>, <code>HostId</code></td><td></td></tr>
+<tr><td><code>ApplicationId</code></td><td>For Media Center, <code>uuid:f1c65f7a-c321-413d-9801-4194ebf29308</code></td></tr>
+<tr><td><code>ApplicationVersion</code></td><td>For example <code>pc3.0.0</code></td></tr>
+<tr><td><code>ApplicationData</code></td><td><code>version=dv1.5.0,dv2.0.0;wolmac=02-00-00-00-00-01;</code> – extender versions it works with, and the address for waking it up</td></tr>
+<tr><td><code>HostFriendlyName</code></td><td>Name to show</td></tr>
+<tr><td><code>ExperienceFriendlyName</code>, <code>ExperienceIconUri</code></td><td>Name and picture of what is offered</td></tr>
+<tr><td><code>ExperienceEndpointUri</code></td><td><code>xsp://192.0.2.10:3390/</code> – where to connect with RDP</td></tr>
+<tr><td><code>ExperienceEndpointData</code></td><td><code>user=Mcx1-HOST;passwordlength=20;encryptedpassword=…</code></td></tr>
+<tr><td><code>SignatureAlgorithm</code>, <code>Signature</code></td><td></td></tr>
+<tr><td><code>HostCertificate</code></td><td>Only when asked for</td></tr>
+</tbody></table></div>
+<p><strong>The password</strong> <span class="badge b-obs" title="Seen on the wire or in a running system by SoftSled2">Observed</span>: Base64-decode it, then decrypt it with the private key of the certificate the extender used for pairing, with RSA-OAEP (SHA-1). The result is ASCII. Together with <code>user</code> it logs the extender on.</p>
+<h2 id="inhibit">Inhibit <a class="anchor" href="#inhibit" aria-label="Link to Inhibit">#</a></h2>
+<p><span class="badge b-ms" title="Documented by Microsoft">Microsoft</span> “You can’t connect for now.” It has the same identification and signature arguments, with <code>ReasonCode</code> and <code>ReasonMessage</code> in place of the experience.</p>
+<h2 id="signature">Signature <a class="anchor" href="#signature" aria-label="Link to Signature">#</a></h2>
+<p><span class="badge b-ms" title="Documented by Microsoft">Microsoft</span> The values of all arguments, in order and in UTF-8, without <code>Signature</code> and <code>HostCertificate</code>. Check it with the certificate from <a href="../protocols/ms-dtag.html">pairing</a>: that is what makes the message trustworthy.</p>
+<h2 id="device-description">Device description <a class="anchor" href="#device-description" aria-label="Link to Device description">#</a></h2>
+<p><span class="badge b-obs" title="Seen on the wire or in a running system by SoftSled2">Observed</span> Two devices, one inside the other. The outer one is a shell, and the inner one is the extender. This one is modelled on the Linksys DMA2200’s.</p>
+<div class="code"><span class="lang">xml</span><pre tabindex="0"><code>&lt;root xmlns=&quot;urn:schemas-upnp-org:device-1-0&quot;
+      xmlns:pnpx=&quot;http://schemas.microsoft.com/windows/pnpx/2005/11&quot;&gt;
+  &lt;specVersion&gt;&lt;major&gt;1&lt;/major&gt;&lt;minor&gt;0&lt;/minor&gt;&lt;/specVersion&gt;
+  &lt;device&gt;
+    &lt;pnpx:X_deviceCategory&gt;MediaDevices&lt;/pnpx:X_deviceCategory&gt;
+    &lt;deviceType&gt;urn:schemas-microsoft-com:device:MediaCenterExtenderMFD:1&lt;/deviceType&gt;
+    &lt;friendlyName&gt;Example extender&lt;/friendlyName&gt;
+    &lt;UDN&gt;uuid:11111111-1111-4111-8111-111111111111&lt;/UDN&gt;
+    &lt;serviceList&gt;
+      &lt;service&gt;
+        &lt;serviceType&gt;urn:schemas-microsoft-com:service:NULL:1&lt;/serviceType&gt;
+        &lt;serviceId&gt;urn:microsoft-com:serviceId:NULL&lt;/serviceId&gt;
+        &lt;SCPDURL&gt;/XD/NULL.xml&lt;/SCPDURL&gt;
+        &lt;controlURL&gt;/UD/?0&lt;/controlURL&gt;
+        &lt;eventSubURL/&gt;
+      &lt;/service&gt;
+    &lt;/serviceList&gt;
+    &lt;deviceList&gt;
+      &lt;device xmlns:mcx=&quot;http://schemas.microsoft.com/windows/mcx/2007/06&quot;&gt;
+        &lt;pnpx:X_compatibleId&gt;MICROSOFT_MCX_0001&lt;/pnpx:X_compatibleId&gt;
+        &lt;pnpx:X_deviceCategory&gt;MediaDevices&lt;/pnpx:X_deviceCategory&gt;
+        &lt;mcx:pakVersion&gt;dv2.0.0&lt;/mcx:pakVersion&gt;
+        &lt;mcx:supportedHostVersions&gt;pc2.0.0&lt;/mcx:supportedHostVersions&gt;
+        &lt;deviceType&gt;urn:schemas-microsoft-com:device:MediaCenterExtender:1&lt;/deviceType&gt;
+        &lt;friendlyName&gt;Example extender&lt;/friendlyName&gt;
+        &lt;UDN&gt;uuid:22222222-2222-4222-8222-222222222222&lt;/UDN&gt;
+        &lt;serviceList&gt;
+          &lt;service&gt;
+            &lt;serviceType&gt;urn:schemas-microsoft-com:service:mstrustagreement:1&lt;/serviceType&gt;
+            &lt;serviceId&gt;urn:microsoft-com:serviceId:MSTA&lt;/serviceId&gt;
+            &lt;SCPDURL&gt;/XD/mstrustagreement.xml&lt;/SCPDURL&gt;
+            &lt;controlURL&gt;/UD/?1&lt;/controlURL&gt;
+            &lt;eventSubURL/&gt;
+          &lt;/service&gt;
+          &lt;service&gt;
+            &lt;serviceType&gt;urn:schemas-microsoft-com:service:msremotedexperience:1&lt;/serviceType&gt;
+            &lt;serviceId&gt;urn:schemas-microsoft-com:serviceId:MSRX&lt;/serviceId&gt;
+            &lt;SCPDURL&gt;/XD/msremotedexperience.xml&lt;/SCPDURL&gt;
+            &lt;controlURL&gt;/UD/?2&lt;/controlURL&gt;
+            &lt;eventSubURL/&gt;
+          &lt;/service&gt;
+        &lt;/serviceList&gt;
+      &lt;/device&gt;
+    &lt;/deviceList&gt;
+  &lt;/device&gt;
+&lt;/root&gt;</code></pre></div>
+<ul><li><code>MICROSOFT_MCX_0001</code> is what makes Windows offer the device as an extender.</li><li>The MSRX service id starts with <code>urn:schemas-microsoft-com</code>, but the MSTA id starts with <code>urn:microsoft-com</code>. That isn’t a mistake here: it’s what a real extender has.</li><li>Both UDNs matter: the outer one goes into the <a href="../protocols/ms-dtag.html#the-setup-key">setup key</a>, the inner one into the certificate.</li><li>Announce it with SSDP, <code>max-age</code> 1800.</li></ul>
+<nav class="pager" aria-label="Previous and next"><a href="../protocols/ms-dtag.html"><span>Previous</span>MS-DTAG: pairing</a><a class="next" href="../protocols/ms-rrsp2.html"><span>Next</span>MS-RRSP2: rendering</a></nav>
+<footer><a href="../about.html">Sources and licence</a><br>A community reference, not affiliated with or endorsed by Microsoft. Windows, Windows Media Center and Xbox are trademarks of Microsoft Corporation.</footer>
+</main>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="d2"><a href="#acquirenonce">AcquireNonce</a></li><li class="d2"><a href="#advertise">Advertise</a></li><li class="d2"><a href="#inhibit">Inhibit</a></li><li class="d2"><a href="#signature">Signature</a></li><li class="d2"><a href="#device-description">Device description</a></li></ul></nav>
+</div>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

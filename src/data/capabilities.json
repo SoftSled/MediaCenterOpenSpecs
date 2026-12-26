@@ -17,7 +17,7 @@
   {"name": "DRC", "meaning": "DVDs can be burned", "softsled": "No"},
   {"name": "DVD", "meaning": "DVDs can be played", "softsled": "Yes"},
   {"name": "EXT", "meaning": "Extender settings are shown", "softsled": "Yes"},
-  {"name": "FPD", "meaning": "Not explained in our notes from the document", "softsled": "No"},
+  {"name": "FPD", "meaning": "“FPD” is allowed", "softsled": "No", "note": "The document doesn’t say what FPD stands for."},
   {"name": "GDI", "meaning": "Use the GDI renderer", "softsled": "Either GDI or RUI", "note": "Pictures arrive as RDP drawing. The alternative is `RUI`."},
   {"name": "H02", "meaning": "Help for desktop distance", "softsled": "Yes"},
   {"name": "H10", "meaning": "Help for sofa distance", "softsled": "Yes"},

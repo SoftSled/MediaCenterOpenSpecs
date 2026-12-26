@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MS-DTAG: Trust Agreement – Media Center Open Specs</title>
+<meta name="description" content="Pairing. Both sides prove that they know the setup key a little at a time, and end up with each other’s certificate.">
+<meta property="og:title" content="MS-DTAG: Trust Agreement">
+<meta property="og:description" content="Pairing. Both sides prove that they know the setup key a little at a time, and end up with each other’s certificate.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23050a16' stroke='%2338b6ff' stroke-width='2'/%3E%3Cpath d='M11 10.500h10M11 16h10M11 21.500h6' stroke='%236ee0ff' stroke-width='2.400' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button><a class="brand" href="../index.html"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="#38b6ff" stroke-width="2"/><path d="M11 10.500h10M11 16h10M11 21.500h6" stroke="#6ee0ff" stroke-width="2.200" stroke-linecap="round"/></svg><span>Media Center Open Specs</span></a>
+<div class="search"><input id="search" type="search" placeholder="Search the specs" aria-label="Search the specs" autocomplete="off"><kbd>/</kbd><div id="results" hidden></div></div></header>
+<div class="layout">
+<nav id="nav" aria-label="Pages"><div class="group"><h2>Start</h2><ul><li><a href="../index.html">Home</a></li></ul></div><div class="group"><h2>Reference</h2><ul><li><a href="../keybinds.html">Key bindings</a></li><li><a href="../reference/command-codes.html">Command codes and API values</a></li></ul></div><div class="group"><h2>Extender protocols</h2><ul><li><a href="../protocols/index.html">Overview</a></li><li><a href="../protocols/ms-dslr.html">MS-DSLR: remoting</a></li><li><a href="../protocols/ms-dsmn.html">MS-DSMN: session</a></li><li><a href="../protocols/ms-dspa.html">MS-DSPA: properties</a></li><li><a href="../protocols/ms-dmct.html">MS-DMCT: media control</a></li><li><a href="../protocols/ms-dtag.html" aria-current="page">MS-DTAG: pairing</a></li><li><a href="../protocols/ms-rxad.html">MS-RXAD: advertisement</a></li><li><a href="../protocols/ms-rrsp2.html">MS-RRSP2: rendering</a></li><li><a href="../protocols/fast-path.html">Fast-path video (0x0D)</a></li></ul></div><div class="group"><h2>Media streaming</h2><ul><li><a href="../media/rtsp.html">The RTSP session</a></li><li><a href="../media/formats.html">Formats and SDP</a></li><li><a href="../media/rtp.html">RTP packets and feedback</a></li></ul></div><div class="group"><h2>Open specs</h2><ul><li><a href="../open/ssldcmd.html">SSLDCMD channel</a></li><li><a href="../open/wmcaddon.html">.wmcaddon packages</a></li></ul></div><div class="group"><h2>About</h2><ul><li><a href="../differences.html">Differences and open questions</a></li><li><a href="../about.html">Sources and licence</a></li></ul></div></nav>
+<main id="main">
+<h1>MS-DTAG: Trust Agreement</h1>
+<p class="lead">Pairing. Both sides prove that they know the setup key a little at a time, and end up with each other’s certificate.</p>
+<p class="official"><span class="dim">Official document</span> <a href="https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-dtag/9af9643b-102f-47e2-ab9e-425b17b114c9">[MS-DTAG]: Device Trust Agreement Protocol</a> <span class="dim">revision 4.1, 1 June 2017</span></p>
+<p>A UPnP service on the extender, called by the host with SOAP over HTTP.</p>
+<div class="table"><table><thead><tr><th scope="col"></th><th scope="col"></th></tr></thead><tbody>
+<tr><td>Service type</td><td><code>urn:schemas-microsoft-com:service:mstrustagreement:1</code></td></tr>
+<tr><td>Service id</td><td><code>urn:microsoft-com:serviceId:MSTA</code></td></tr>
+<tr><td><code>SOAPACTION</code></td><td><code>&quot;urn:schemas-microsoft-com:service:mstrustagreement:1#Exchange&quot;</code>, and likewise for the others</td></tr>
+<tr><td>Address</td><td>The <code>controlURL</code> in the extender’s <a href="../protocols/ms-rxad.html#device-description">device description</a></td></tr>
+</tbody></table></div>
+<h2 id="messages">Messages <a class="anchor" href="#messages" aria-label="Link to Messages">#</a></h2>
+<p><span class="badge b-ms" title="Documented by Microsoft">Microsoft</span> In this order. <em>N</em> is the number of rounds, 2 to 20.</p>
+<div class="table"><table><thead><tr><th scope="col">Action</th><th scope="col">The host sends</th><th scope="col">The extender answers</th></tr></thead><tbody>
+<tr><td>Exchange</td><td><code>HostID</code>, <code>HostCertificate</code>, <code>IterationsRequired</code>, <code>HostConfirmAuthenticator</code></td><td><code>DeviceID</code>, <code>DeviceCertificate</code>, <code>DeviceConfirmAuthenticator</code></td></tr>
+<tr><td>Commit, <em>N</em> times</td><td><code>HostID</code>, <code>Iteration</code>, <code>HostValidateAuthenticator</code></td><td><code>DeviceValidateAuthenticator</code></td></tr>
+<tr><td>Validate, after each Commit</td><td><code>HostID</code>, <code>Iteration</code>, <code>HostValidateNonce</code></td><td><code>DeviceValidateNonce</code></td></tr>
+<tr><td>Confirm</td><td><code>HostID</code>, <code>IterationsRequired</code>, <code>HostConfirmNonce</code></td><td><code>DeviceConfirmNonce</code></td></tr>
+</tbody></table></div>
+<p>Each side first commits to an authenticator, and only then reveals the nonce that lets the other check it. Every round proves one piece of the password. Someone in the middle who guesses wrong has given away only the pieces so far, and the password is used once.</p>
+<div class="table"><table><thead><tr><th scope="col">Trust state</th><th scope="col"></th></tr></thead><tbody>
+<tr><td>0</td><td>Idle</td></tr>
+<tr><td>1</td><td>Exchanging</td></tr>
+<tr><td>2</td><td>Committing</td></tr>
+<tr><td>3</td><td>Validating</td></tr>
+<tr><td>4</td><td>Confirming</td></tr>
+</tbody></table></div>
+<p>If the next step takes longer than a minute, the state goes back to idle.</p>
+<h2 id="authenticators">Authenticators <a class="anchor" href="#authenticators" aria-label="Link to Authenticators">#</a></h2>
+<p><span class="badge b-ms" title="Documented by Microsoft">Microsoft</span> A nonce is 20 random bytes. An authenticator is:</p>
+<div class="code"><span class="lang">text</span><pre tabindex="0"><code>Base64( HMAC-SHA1( key  = nonce,
+                   text = number + password + endpoint id + certificate ) )</code></pre></div>
+<p>All text in UTF-8, put together without separators.</p>
+<div class="table"><table><thead><tr><th scope="col">Part</th><th scope="col">In Exchange and Confirm</th><th scope="col">In Commit and Validate</th></tr></thead><tbody>
+<tr><td>Number</td><td><em>N</em>, in decimal</td><td>The round, in decimal, from 1</td></tr>
+<tr><td>Password</td><td>The whole one-time password</td><td>The piece for this round</td></tr>
+<tr><td>Endpoint id</td><td><code>HostID</code> or <code>DeviceID</code>: of the side whose authenticator it is</td><td></td></tr>
+<tr><td>Certificate</td><td>The Base64 text of that side’s certificate</td><td></td></tr>
+</tbody></table></div>
+<aside class="callout c-note"><p>Two details the document doesn’t spell out, both checked against its own example. The endpoint id <strong>includes</strong> the <code>uuid:</code> prefix, and line breaks in the Base64 certificate have to be <strong>removed</strong>.</p></aside>
+<p><strong>Pieces of the password.</strong> With a password of <em>L</em> characters and <em>N</em> rounds, each piece has <em>L</em> div <em>N</em> characters, and the last <em>L</em> mod <em>N</em> pieces have one more. <code>ThatCat</code> in 4 rounds is <code>T</code>, <code>ha</code>, <code>tC</code>, <code>at</code>.</p>
+<h3 id="test-values">Test values <a class="anchor" href="#test-values" aria-label="Link to Test values">#</a></h3>
+<p>The example in the document (§4) uses password <code>7495</code>, 4 rounds and these ids. We recomputed all of these authenticators and they match.</p>
+<ul><li>Host: <code>uuid:fe8a7384-68fe-40fd-8996-ff49e24d7e9d</code></li><li>Device: <code>uuid:20000000-0000-0000-0200-00125A846322</code></li></ul>
+<div class="table"><table><thead><tr><th scope="col">Authenticator</th><th scope="col">Number</th><th scope="col">Password</th><th scope="col">Nonce</th><th scope="col">Result</th></tr></thead><tbody>
+<tr><td>Host, round 1</td><td><code>1</code></td><td><code>7</code></td><td><code>NOq7xF1ppNMO7+mPVkyLGKfZTIo=</code></td><td><code>XI2NfwU5RdKuwgnkrF8MK7jAPPw=</code></td></tr>
+<tr><td>Device, round 1</td><td><code>1</code></td><td><code>7</code></td><td><code>i1p7FF8Ji3spxKOKR1Td9tTBRrk=</code></td><td><code>9x7dIZOLWXOqLlmrlSAOVn1NNZ8=</code></td></tr>
+<tr><td>Host, confirm</td><td><code>4</code></td><td><code>7495</code></td><td><code>5GDSOp5h92XrL9CMfvdEUfcWkAE=</code></td><td><code>rjVF9BZrc+pGmkffVDRk4fIpjFc=</code></td></tr>
+<tr><td>Device, confirm</td><td><code>4</code></td><td><code>7495</code></td><td><code>rD5m4Fgi+ifV9GS+611aO3T998Q=</code></td><td><code>4W3o9KV4SGjcRhdOh07W8HWxtM8=</code></td></tr>
+</tbody></table></div>
+<p>The certificates are in <a href="https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-dtag/9af9643b-102f-47e2-ab9e-425b17b114c9">§4 of the document</a>.</p>
+<div class="code"><span class="lang">python</span><pre tabindex="0"><code>import base64, hashlib, hmac
+
+def authenticator(nonce, number, password, endpoint, certificate):
+    text = f&quot;{number}{password}{endpoint}{''.join(certificate.split())}&quot;
+    return base64.b64encode(hmac.new(nonce, text.encode(), hashlib.sha1).digest()).decode()
+
+def pieces(password, rounds):
+    size, longer = divmod(len(password), rounds)
+    at, out = 0, []
+    for i in range(rounds):
+        n = size + (i &gt;= rounds - longer)
+        out.append(password[at:at + n])
+        at += n
+    return out</code></pre></div>
+<h2 id="the-setup-key">The setup key <a class="anchor" href="#the-setup-key" aria-label="Link to The setup key">#</a></h2>
+<p><span class="badge b-obs" title="Seen on the wire or in a running system by SoftSled2">Observed</span> The eight digits on the TV aren’t all password. They also tell the host which of the extenders on the network the user means.</p>
+<div class="table"><table><thead><tr><th scope="col">Digits</th><th scope="col">What</th></tr></thead><tbody>
+<tr><td>1–4</td><td>One-time password, the one used above</td></tr>
+<tr><td>5–7</td><td>Affiliation code, calculated from the root device’s UDN</td></tr>
+<tr><td>8</td><td>Check digit</td></tr>
+</tbody></table></div>
+<div class="code"><span class="lang">python</span><pre tabindex="0"><code>def setup_key(password, udn):                    # &quot;1234&quot;, &quot;uuid:...&quot; exactly as in the device description
+    h = 0
+    for c in udn:
+        h = (ord(c) + h * 8192 + (h &gt;&gt; 19)) &amp; 0xFFFFFFFF
+    digits = f&quot;{password}{h % 997 + 2:03}&quot;
+    total = sum(int(d) * w for d, w in zip(digits, (3, 1, 3, 1, 3, 1, 3)))
+    key = digits + str(-total % 10)
+    return f&quot;{key[:4]}-{key[4:]}&quot;</code></pre></div>
+<p>SoftSled2 uses a root UDN in lower case. The check digit is the same one Wi-Fi Protected Setup uses.</p>
+<h2 id="certificates">Certificates <a class="anchor" href="#certificates" aria-label="Link to Certificates">#</a></h2>
+<p><span class="badge b-obs" title="Seen on the wire or in a running system by SoftSled2">Observed</span> The Base64 text isn’t just a certificate. Before the DER data there are 6 bytes:</p>
+<div class="table"><table><thead><tr><th scope="col">Offset</th><th scope="col">Size</th><th scope="col">Value</th></tr></thead><tbody>
+<tr><td>0</td><td>4</td><td><code>00 00 01 00</code></td></tr>
+<tr><td>4</td><td>2</td><td>Length of the certificate, big-endian</td></tr>
+<tr><td>6</td><td><em>n</em></td><td>X.509 certificate, DER</td></tr>
+</tbody></table></div>
+<p>A hardware extender’s certificate has:</p>
+<div class="table"><table><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody>
+<tr><td>Key and signature</td><td>RSA 2048, SHA-1 with RSA</td></tr>
+<tr><td>Key usage</td><td>Digital signature, non-repudiation, key encipherment, data encipherment</td></tr>
+<tr><td>Extended key usage</td><td>Client authentication, and <code>1.3.6.1.4.1.311.10.5.12</code> (Media Center extender)</td></tr>
+<tr><td>Subject alternative name</td><td>URI: <code>uuid:</code> and the UDN of the embedded extender device, in capitals</td></tr>
+<tr><td><code>1.3.6.1.4.1.311.20.2</code></td><td><code>IPSECIntermediateOffline</code>, as a BMPString</td></tr>
+</tbody></table></div>
+<p><code>DeviceID</code> is that same <code>uuid:</code> address. The host checks that the certificate chains to an authority it trusts for extenders.</p>
+<h2 id="errors">Errors <a class="anchor" href="#errors" aria-label="Link to Errors">#</a></h2>
+<p><span class="badge b-ms" title="Documented by Microsoft">Microsoft</span> Returned as a UPnP error inside a SOAP fault.</p>
+<div class="table"><table><thead><tr><th scope="col">Code</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td>401</td><td>Invalid action</td></tr>
+<tr><td>402</td><td>Invalid arguments</td></tr>
+<tr><td>403</td><td>Out of sync: not the step we were waiting for</td></tr>
+<tr><td>501</td><td>Action failed</td></tr>
+<tr><td>801</td><td>Invalid endpoint</td></tr>
+<tr><td>802</td><td>Invalid certificate</td></tr>
+<tr><td>803</td><td>Invalid nonce: usually a wrong setup key</td></tr>
+</tbody></table></div>
+<nav class="pager" aria-label="Previous and next"><a href="../protocols/ms-dmct.html"><span>Previous</span>MS-DMCT: media control</a><a class="next" href="../protocols/ms-rxad.html"><span>Next</span>MS-RXAD: advertisement</a></nav>
+<footer><a href="../about.html">Sources and licence</a><br>A community reference, not affiliated with or endorsed by Microsoft. Windows, Windows Media Center and Xbox are trademarks of Microsoft Corporation.</footer>
+</main>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="d2"><a href="#messages">Messages</a></li><li class="d2"><a href="#authenticators">Authenticators</a></li><li class="d3"><a href="#test-values">Test values</a></li><li class="d2"><a href="#the-setup-key">The setup key</a></li><li class="d2"><a href="#certificates">Certificates</a></li><li class="d2"><a href="#errors">Errors</a></li></ul></nav>
+</div>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

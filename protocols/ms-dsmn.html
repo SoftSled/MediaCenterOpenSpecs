@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MS-DSMN: Session Monitoring – Media Center Open Specs</title>
+<meta name="description" content="Tells the extender that Media Center has started, is still alive, or has ended and why. Also delivers the remote control’s key bindings.">
+<meta property="og:title" content="MS-DSMN: Session Monitoring">
+<meta property="og:description" content="Tells the extender that Media Center has started, is still alive, or has ended and why. Also delivers the remote control’s key bindings.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23050a16' stroke='%2338b6ff' stroke-width='2'/%3E%3Cpath d='M11 10.500h10M11 16h10M11 21.500h6' stroke='%236ee0ff' stroke-width='2.400' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button><a class="brand" href="../index.html"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="#38b6ff" stroke-width="2"/><path d="M11 10.500h10M11 16h10M11 21.500h6" stroke="#6ee0ff" stroke-width="2.200" stroke-linecap="round"/></svg><span>Media Center Open Specs</span></a>
+<div class="search"><input id="search" type="search" placeholder="Search the specs" aria-label="Search the specs" autocomplete="off"><kbd>/</kbd><div id="results" hidden></div></div></header>
+<div class="layout">
+<nav id="nav" aria-label="Pages"><div class="group"><h2>Start</h2><ul><li><a href="../index.html">Home</a></li></ul></div><div class="group"><h2>Reference</h2><ul><li><a href="../keybinds.html">Key bindings</a></li><li><a href="../reference/command-codes.html">Command codes and API values</a></li></ul></div><div class="group"><h2>Extender protocols</h2><ul><li><a href="../protocols/index.html">Overview</a></li><li><a href="../protocols/ms-dslr.html">MS-DSLR: remoting</a></li><li><a href="../protocols/ms-dsmn.html" aria-current="page">MS-DSMN: session</a></li><li><a href="../protocols/ms-dspa.html">MS-DSPA: properties</a></li><li><a href="../protocols/ms-dmct.html">MS-DMCT: media control</a></li><li><a href="../protocols/ms-dtag.html">MS-DTAG: pairing</a></li><li><a href="../protocols/ms-rxad.html">MS-RXAD: advertisement</a></li><li><a href="../protocols/ms-rrsp2.html">MS-RRSP2: rendering</a></li><li><a href="../protocols/fast-path.html">Fast-path video (0x0D)</a></li></ul></div><div class="group"><h2>Media streaming</h2><ul><li><a href="../media/rtsp.html">The RTSP session</a></li><li><a href="../media/formats.html">Formats and SDP</a></li><li><a href="../media/rtp.html">RTP packets and feedback</a></li></ul></div><div class="group"><h2>Open specs</h2><ul><li><a href="../open/ssldcmd.html">SSLDCMD channel</a></li><li><a href="../open/wmcaddon.html">.wmcaddon packages</a></li></ul></div><div class="group"><h2>About</h2><ul><li><a href="../differences.html">Differences and open questions</a></li><li><a href="../about.html">Sources and licence</a></li></ul></div></nav>
+<main id="main">
+<h1>MS-DSMN: Session Monitoring</h1>
+<p class="lead">Tells the extender that Media Center has started, is still alive, or has ended and why. Also delivers the remote control’s key bindings.</p>
+<p class="official"><span class="dim">Official document</span> <a href="https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-dsmn/7b8b3bf6-7515-4f2e-9ea9-8ae95ec34647">[MS-DSMN]: Device Session Monitoring Protocol</a> <span class="dim">revision 7.0, 1 June 2017</span></p>
+<p>Channel <code>McxSess</code>, over <a href="../protocols/ms-dslr.html">MS-DSLR</a>. The host calls, the extender answers.</p>
+<h2 id="functions">Functions <a class="anchor" href="#functions" aria-label="Link to Functions">#</a></h2>
+<div class="table"><table><thead><tr><th scope="col">Handle</th><th scope="col">Function</th><th scope="col">Arguments</th><th scope="col">Result</th><th scope="col"></th></tr></thead><tbody>
+<tr><td>0</td><td>ShellDisconnect</td><td>Reason (u32)</td><td><code>HRESULT</code></td><td><span class="badge b-ms" title="Documented by Microsoft">Microsoft</span></td></tr>
+<tr><td>1</td><td>ShellIsActive</td><td>None</td><td><code>HRESULT</code></td><td><span class="badge b-ms" title="Documented by Microsoft">Microsoft</span></td></tr>
+<tr><td>2</td><td>Heartbeat</td><td>Screen saver flag (u32)</td><td><code>HRESULT</code></td><td><span class="badge b-ms" title="Documented by Microsoft">Microsoft</span></td></tr>
+<tr><td>3</td><td>GetQWaveSinkInfo</td><td>None</td><td><code>HRESULT</code>, is running (u32), port (u32)</td><td><span class="badge b-ms" title="Documented by Microsoft">Microsoft</span></td></tr>
+<tr><td>4</td><td>Binding table</td><td><a href="#binding-table">See below</a></td><td><code>HRESULT</code></td><td><span class="badge b-obs" title="Seen on the wire or in a running system by SoftSled2">Observed</span></td></tr>
+</tbody></table></div>
+<aside class="callout c-warn"><p>SoftSled2’s code has handles 1 and 2 the other way round. It answers both with S_OK, so nothing breaks, but don’t copy the names from there. A call with a 4-byte argument is a heartbeat.</p></aside>
+<h2 id="session-life">Session life <a class="anchor" href="#session-life" aria-label="Link to Session life">#</a></h2>
+<p><span class="badge b-ms" title="Documented by Microsoft">Microsoft</span> The usual order is ShellIsActive, GetQWaveSinkInfo, then a heartbeat every 5 seconds, and ShellDisconnect at the end.</p>
+<div class="table"><table><thead><tr><th scope="col">State</th><th scope="col">Leaves it when</th></tr></thead><tbody>
+<tr><td>Start</td><td>ShellIsActive arrives: the interface is ready, so stop showing “connecting”</td></tr>
+<tr><td>Shell running</td><td>ShellDisconnect arrives, or 60 seconds pass without a heartbeat</td></tr>
+<tr><td>Finished</td><td></td></tr>
+</tbody></table></div>
+<p><strong>Screen saver flag.</strong> Not zero means the host is showing something that the extender’s own screen saver mustn’t cover. Windows 7 and later also send an extra heartbeat whenever the flag is 1.</p>
+<p><strong>GetQWaveSinkInfo</strong> asks whether the extender runs a qWAVE sink for measuring the network. Answering “not running” with port 2177 works <span class="badge b-obs" title="Seen on the wire or in a running system by SoftSled2">Observed</span>.</p>
+<h2 id="disconnect-reasons">Disconnect reasons <a class="anchor" href="#disconnect-reasons" aria-label="Link to Disconnect reasons">#</a></h2>
+<p><span class="badge b-ms" title="Documented by Microsoft">Microsoft</span> §2.2.4. Worth showing to the user: several of these are things only they can fix.</p>
+<div class="table"><table><thead><tr><th scope="col">Reason</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td>0</td><td>The shell ended unexpectedly</td></tr>
+<tr><td>1</td><td>Unknown (no longer used)</td></tr>
+<tr><td>2</td><td>Could not initialise</td></tr>
+<tr><td>3</td><td>The shell stopped responding</td></tr>
+<tr><td>4</td><td>Unauthorised interface in the session</td></tr>
+<tr><td>5</td><td>The user isn’t allowed: the extender was disabled on the host</td></tr>
+<tr><td>6</td><td>The certificate is invalid</td></tr>
+<tr><td>7</td><td>The shell can’t be started</td></tr>
+<tr><td>8</td><td>The monitoring thread can’t be started</td></tr>
+<tr><td>9</td><td>The message window can’t be created</td></tr>
+<tr><td>10</td><td>The Terminal Services session can’t be started</td></tr>
+<tr><td>11</td><td>Plug and Play failed</td></tr>
+<tr><td>12</td><td>The certificate isn’t trusted</td></tr>
+<tr><td>13</td><td>The product registration has expired</td></tr>
+<tr><td>14</td><td>The PC is going to sleep or shutting down</td></tr>
+<tr><td>15</td><td>The user closed the session</td></tr>
+</tbody></table></div>
+<h2 id="binding-table">Binding table <a class="anchor" href="#binding-table" aria-label="Link to Binding table">#</a></h2>
+<p><span class="badge b-obs" title="Seen on the wire or in a running system by SoftSled2">Observed</span> Function 4 isn’t in Microsoft’s document. The host sends it once, early in the session. It says which keys to press for each remote control command. The decoded contents are in <a href="../keybinds.html#what-an-extender-sends">Key bindings</a>.</p>
+<div class="table"><table><thead><tr><th scope="col">Offset</th><th scope="col">Size</th><th scope="col">Field</th><th scope="col">Seen</th></tr></thead><tbody>
+<tr><td>0</td><td>4</td><td>Version</td><td><code>0x00010001</code></td></tr>
+<tr><td>4</td><td>4</td><td>Number of commands, <em>n</em></td><td>76</td></tr>
+<tr><td>8</td><td>4</td><td>Number of scan codes in total, <em>m</em></td><td>155</td></tr>
+<tr><td>12</td><td>8 × <em>n</em></td><td>For each command: id (u32), number of keys (u32)</td><td></td></tr>
+<tr><td>12 + 8*n*</td><td>4 × <em>m</em></td><td>Scan codes (u32), all commands one after another</td><td></td></tr>
+</tbody></table></div>
+<p>All big-endian, 1,240 bytes for the table above. Commands come in the order 1–30, 43–58, 31–42, 59–76, so match on the id. A command can have no keys at all: 45 and 51 do.</p>
+<p><strong>Scan codes</strong> are PS/2 set 1, with two flags:</p>
+<div class="table"><table><thead><tr><th scope="col">Bits</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td><code>0x000000FF</code></td><td>Scan code</td></tr>
+<tr><td><code>0x00010000</code></td><td>Extended key (<code>E0</code> prefix)</td></tr>
+<tr><td><code>0x01000000</code></td><td>The low byte is an ASCII character, not a scan code</td></tr>
+</tbody></table></div>
+<p>Keys are listed in the order to press them. Release them in the opposite order.</p>
+<aside class="callout c-warn"><p>The child tag that holds the table gives a payload size of <code>0xFDFF</code>, which is wrong. Take the length from the counts instead.</p></aside>
+<nav class="pager" aria-label="Previous and next"><a href="../protocols/ms-dslr.html"><span>Previous</span>MS-DSLR: remoting</a><a class="next" href="../protocols/ms-dspa.html"><span>Next</span>MS-DSPA: properties</a></nav>
+<footer><a href="../about.html">Sources and licence</a><br>A community reference, not affiliated with or endorsed by Microsoft. Windows, Windows Media Center and Xbox are trademarks of Microsoft Corporation.</footer>
+</main>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="d2"><a href="#functions">Functions</a></li><li class="d2"><a href="#session-life">Session life</a></li><li class="d2"><a href="#disconnect-reasons">Disconnect reasons</a></li><li class="d2"><a href="#binding-table">Binding table</a></li></ul></nav>
+</div>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
