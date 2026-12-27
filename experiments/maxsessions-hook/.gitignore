@@ -1,0 +1,12 @@
+# build artifacts
+*.obj
+*.exe
+*.dll
+
+# captured run output (contains host name / account / IP from the test machine)
+*_out.txt
+slmaxhook_hits.log
+
+# copied system binary used only for local static analysis
+# (Microsoft proprietary — do not commit/redistribute)
+analysis/termsrv.dll

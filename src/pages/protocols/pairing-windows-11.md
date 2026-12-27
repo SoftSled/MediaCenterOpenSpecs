@@ -210,6 +210,28 @@ It doesn’t work, and the reason is the useful part. We restarted `TermService`
 
 > [!note] With the hook loaded the *client* behaves differently even though the host does not, which is easy to misread. Instead of dropping in ~20 ms, SoftSled2’s FreeRDP build ignores the licence-error PDU and waits for the RDP activation sequence, giving up after about nine seconds with `0x0002001C`, `ERRCONNECT_ACTIVATION_TIMEOUT`. The `Mcx1-` account also shows a successful logon (4624, type 3) in that window — that is RDP credential validation, which happens before the licence verdict is sent, not a sign the session was allowed. The host’s verdict never changes.
 
+### Where the gate lives in termsrv.dll
+
+{obs} The gate was traced in `termsrv.dll` (10.0.26100.10248) but **not patched** — no system file was changed. The licensing policy is read once, at service start, by an init routine (`sub_1800C0AE8`) through an `slc!SLGetWindowsInformationDWORD` wrapper. It reads two extender session caps and caches each to a global:
+
+| Policy value | Cached global | Read at run time? |
+|---|---|---|
+| `TerminalServices-RemoteConnectionManager-ce0ad219-4670-4988-98fb-89b14c2f072b-MaxSessions` | `0x180135378` | yes — a getter, `sub_1800B9FAC`, at `0x1800BA04E` |
+| `…-cd051c59-3fe7-499c-9b66-02d99dbd8d3b-MaxSessions` | `0x180135364` | no — written, never read |
+
+{inf} So `0x180135378` is the live cap. Note the component GUID isn’t the `8dc86f1d…` [recorded above](#the-session-is-refused): that GUID isn’t in this build, and the name-to-GUID mapping changes between builds — a reason a hook that matches on the value’s *name* travels better than one tied to a GUID or an address.
+
+A one-instruction patch at either site forces the cap to 1 (offsets are for this build only):
+
+| Site | File offset | From | To |
+|---|---|---|---|
+| Init cache (VA `0x1800C1C13`) | `0xC1C13` | `8B 44 24 44` | `33 C0 FF C0` |
+| Getter return (VA `0x1800BA04E`) | `0xBA04E` | `8B 05 24 B3 07 00` | `B8 01 00 00 00 90` |
+
+> [!warn] Located, not demonstrated. This is where the gate is, not a proven bypass. `termsrv.dll` is WRP-protected and core to Remote Desktop, and what happens past the licence is untested. Patch a copy on a throwaway machine with a backup, never the live file, if at all.
+
+{inf} The session shell itself is present: `mcrmgr.exe` launches and watches `ehshell.exe` (it even carries the string `MCRIsShellHung: ehShell is hung`), with `ehexthost.exe` as the add-in host — both are on this machine. There is no separate `Mcx2Host.exe`; the extender session runs `ehshell.exe`. So there is no missing-binary wall behind the licence — whether `ehshell` actually comes up in an extender session on Windows 11 is simply unknown, because the licence is refused before anything gets that far.
+
 ## Finding out what went wrong
 
 {obs} The tool only shows a general error page, but it reports each step to Event Tracing for Windows.
