@@ -11,7 +11,7 @@ order: 1
 <a href="/media/rtsp.html"><strong>RTSP in extender sessions</strong><span>The real dialogue between a host and an extender, with the headers that matter.</span></a>
 <a href="/media/formats.html"><strong>H.264, MPEG-2 and audio</strong><span>What the host offers for each kind of video and sound, and how to decode it.</span></a>
 <a href="/open/ssldcmd.html"><strong>SSLDCMD</strong><span>Our own channel, for Media Center add-ins that talk to an extender.</span></a>
-<a href="/open/wmcaddon.html"><strong>.wmcaddon</strong><span>Our signed, single-file package for Media Center add-ons.</span></a>
+<a href="/open/wmcaddin.html"><strong>.wmcaddin</strong><span>Our signed, single-file package for Media Center add-ins.</span></a>
 </div>
 
 ## The extender protocols
@@ -25,6 +25,8 @@ order: 1
 | [MS-DSPA](/protocols/ms-dspa.html) | Properties: what the extender can do, volume, mute | `devcaps`, `avctrl` |
 | [MS-DMCT](/protocols/ms-dmct.html) | Media control: open, start, pause, position | `avctrl` |
 | [MS-RRSP2](/protocols/ms-rrsp2.html) | Draws the animated Media Center interface on the extender | `splash` |
+
+Trying this with a newer Windows? See [Pairing on Windows 11](/protocols/pairing-windows-11.html).
 
 ## Where the facts come from
 

@@ -9,7 +9,7 @@ order: 2
 
 **Microsoft’s documents.** The extender protocols are part of the [Windows Open Specifications](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-winprotlp/e36c976a-6263-42a8-b119-7a3cc41ddd2a). The pages here describe them in our own words, with the numbers and names you need to implement them, and refer to sections with §. They don’t replace the originals: for anything normative, read those. Each protocol page links to its document.
 
-**SoftSled2.** What is marked {obs} was found while building [SoftSled2](https://github.com/L2N6H5B3/SoftSled2), a software extender, mostly against Windows 7 hosts. Other versions of Windows can differ.
+**SoftSled2.** What is marked {obs} was found while building [SoftSled2](https://github.com/L2N6H5B3/SoftSled2), a software extender, mostly against Windows 7 hosts. Other versions of Windows can differ. [Pairing on Windows 11](/protocols/pairing-windows-11.html) was found on a single Windows 11 PC.
 
 **Media Center’s assemblies.** What is marked {meta} comes from the names and values of public and internal types. There’s no decompiled code on this site.
 

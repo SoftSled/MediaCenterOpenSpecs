@@ -138,7 +138,7 @@ A hardware extender’s certificate has:
 | Subject alternative name | URI: `uuid:` and the UDN of the embedded extender device, in capitals |
 | `1.3.6.1.4.1.311.20.2` | `IPSECIntermediateOffline`, as a BMPString |
 
-`DeviceID` is that same `uuid:` address. The host checks that the certificate chains to an authority it trusts for extenders.
+`DeviceID` is that same `uuid:` address. The host checks that the certificate chains to an authority it trusts for extenders: {obs} [one of Microsoft’s own roots](/protocols/pairing-windows-11.html#the-certificate-check), unless the pairing tool has been changed.
 
 ## Errors
 

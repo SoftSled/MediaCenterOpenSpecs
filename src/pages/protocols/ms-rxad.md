@@ -109,4 +109,5 @@ Another UPnP service on the extender, called by the host.
 - `MICROSOFT_MCX_0001` is what makes Windows offer the device as an extender.
 - The MSRX service id starts with `urn:schemas-microsoft-com`, but the MSTA id starts with `urn:microsoft-com`. That isn’t a mistake here: it’s what a real extender has.
 - Both UDNs matter: the outer one goes into the [setup key](/protocols/ms-dtag.html#the-setup-key), the inner one into the certificate.
+- The two UDNs have to be different, not just in upper and lower case, and a service without actions has to leave out `actionList`. Windows 11 [insists on both](/protocols/pairing-windows-11.html#changes-in-the-extender).
 - Announce it with SSDP, `max-age` 1800.

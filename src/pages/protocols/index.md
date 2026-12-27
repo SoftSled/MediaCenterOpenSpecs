@@ -32,6 +32,8 @@ An extender is a Remote Desktop client with extras. Media Center runs on the hos
 5. Media Center starts and creates services on the extender through the virtual channels.
 6. When something has to be played, [MS-DMCT](/protocols/ms-dmct.html) hands over an RTSP address and the extender [fetches the stream itself](/media/rtsp.html).
 
+> [!note] On Windows 11, steps 1 to 3 work with some changes, and step 4 is refused. See [Pairing on Windows 11](/protocols/pairing-windows-11.html).
+
 ## Ports
 
 {obs}

@@ -58,3 +58,11 @@ Pressing them in Media Center on a PC, with different things on screen, might al
 - What are the 8 bytes a host sends before the [MS-RRSP2 handshake](/protocols/ms-rrsp2.html#handshake)?
 - What do device message 26 and animation message 25 do in MS-RRSP2?
 - Does anything besides `User-Agent` and `PRT` decide whether H.264 is offered?
+
+### Windows 10 and 11
+
+[Pairing works on Windows 11](/protocols/pairing-windows-11.html), but the session is refused.
+
+- Does any edition of Windows 10 allow extender sessions? We’ve only seen the licence files of Windows 11, and not those of Home or LTSC.
+- Does an Xbox 360 or another hardware extender get as far as SoftSled2?
+- Does pairing work from the start with only the [driver file](/protocols/pairing-windows-11.html#the-extender-interface)?

@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The .wmcaddon format – Media Center Open Specs</title>
-<meta name="description" content="One signed file with everything a Media Center add-on needs. It says what to install and never brings its own installer.">
-<meta property="og:title" content="The .wmcaddon format">
-<meta property="og:description" content="One signed file with everything a Media Center add-on needs. It says what to install and never brings its own installer.">
+<title>The .wmcaddin format – Media Center Open Specs</title>
+<meta name="description" content="One signed file with everything a Media Center add-in needs. It says what to install and never brings its own installer.">
+<meta property="og:title" content="The .wmcaddin format">
+<meta property="og:description" content="One signed file with everything a Media Center add-in needs. It says what to install and never brings its own installer.">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23050a16' stroke='%2338b6ff' stroke-width='2'/%3E%3Cpath d='M11 10.500h10M11 16h10M11 21.500h6' stroke='%236ee0ff' stroke-width='2.400' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/site.css">
@@ -16,16 +16,16 @@
 <header class="site"><button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button><a class="brand" href="../index.html"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="#38b6ff" stroke-width="2"/><path d="M11 10.500h10M11 16h10M11 21.500h6" stroke="#6ee0ff" stroke-width="2.200" stroke-linecap="round"/></svg><span>Media Center Open Specs</span></a>
 <div class="search"><input id="search" type="search" placeholder="Search the specs" aria-label="Search the specs" autocomplete="off"><kbd>/</kbd><div id="results" hidden></div></div></header>
 <div class="layout">
-<nav id="nav" aria-label="Pages"><div class="group"><h2>Start</h2><ul><li><a href="../index.html">Home</a></li></ul></div><div class="group"><h2>Reference</h2><ul><li><a href="../keybinds.html">Key bindings</a></li><li><a href="../reference/command-codes.html">Command codes and API values</a></li></ul></div><div class="group"><h2>Extender protocols</h2><ul><li><a href="../protocols/index.html">Overview</a></li><li><a href="../protocols/ms-dslr.html">MS-DSLR: remoting</a></li><li><a href="../protocols/ms-dsmn.html">MS-DSMN: session</a></li><li><a href="../protocols/ms-dspa.html">MS-DSPA: properties</a></li><li><a href="../protocols/ms-dmct.html">MS-DMCT: media control</a></li><li><a href="../protocols/ms-dtag.html">MS-DTAG: pairing</a></li><li><a href="../protocols/ms-rxad.html">MS-RXAD: advertisement</a></li><li><a href="../protocols/ms-rrsp2.html">MS-RRSP2: rendering</a></li><li><a href="../protocols/fast-path.html">Fast-path video (0x0D)</a></li></ul></div><div class="group"><h2>Media streaming</h2><ul><li><a href="../media/rtsp.html">The RTSP session</a></li><li><a href="../media/formats.html">Formats and SDP</a></li><li><a href="../media/rtp.html">RTP packets and feedback</a></li></ul></div><div class="group"><h2>Open specs</h2><ul><li><a href="../open/ssldcmd.html">SSLDCMD channel</a></li><li><a href="../open/wmcaddon.html" aria-current="page">.wmcaddon packages</a></li></ul></div><div class="group"><h2>About</h2><ul><li><a href="../differences.html">Differences and open questions</a></li><li><a href="../about.html">Sources and licence</a></li></ul></div></nav>
+<nav id="nav" aria-label="Pages"><div class="group"><h2>Start</h2><ul><li><a href="../index.html">Home</a></li></ul></div><div class="group"><h2>Reference</h2><ul><li><a href="../keybinds.html">Key bindings</a></li><li><a href="../reference/command-codes.html">Command codes and API values</a></li></ul></div><div class="group"><h2>Extender protocols</h2><ul><li><a href="../protocols/index.html">Overview</a></li><li><a href="../protocols/ms-dslr.html">MS-DSLR: remoting</a></li><li><a href="../protocols/ms-dsmn.html">MS-DSMN: session</a></li><li><a href="../protocols/ms-dspa.html">MS-DSPA: properties</a></li><li><a href="../protocols/ms-dmct.html">MS-DMCT: media control</a></li><li><a href="../protocols/ms-dtag.html">MS-DTAG: pairing</a></li><li><a href="../protocols/ms-rxad.html">MS-RXAD: advertisement</a></li><li><a href="../protocols/ms-rrsp2.html">MS-RRSP2: rendering</a></li><li><a href="../protocols/fast-path.html">Fast-path video (0x0D)</a></li><li><a href="../protocols/pairing-windows-11.html">Pairing on Windows 11</a></li></ul></div><div class="group"><h2>Media streaming</h2><ul><li><a href="../media/rtsp.html">The RTSP session</a></li><li><a href="../media/formats.html">Formats and SDP</a></li><li><a href="../media/rtp.html">RTP packets and feedback</a></li></ul></div><div class="group"><h2>Open specs</h2><ul><li><a href="../open/ssldcmd.html">SSLDCMD channel</a></li><li><a href="../open/wmcaddin.html" aria-current="page">.wmcaddin packages</a></li></ul></div><div class="group"><h2>About</h2><ul><li><a href="../differences.html">Differences and open questions</a></li><li><a href="../about.html">Sources and licence</a></li></ul></div></nav>
 <main id="main">
-<h1>The .wmcaddon format</h1>
-<p class="lead">One signed file with everything a Media Center add-on needs. It says what to install and never brings its own installer.</p>
+<h1>The .wmcaddin format</h1>
+<p class="lead">One signed file with everything a Media Center add-in needs. It says what to install and never brings its own installer.</p>
 
 <p><span class="badge b-open" title="Designed by this community">Open spec</span> Format 1. The packaging tool and the installer are <span class="badge b-live" title="Implemented and in use">Implemented</span> and tested against a simulated PC. <strong>Installing on a real Media Center hasn’t been tried yet</strong>, so details may still change.</p>
-<p>Media Center add-ons usually come as an MSI that copies a library to the global assembly cache and runs <code>RegisterMCEApp.exe</code>. Each one does it a little differently, and many leave things behind. A <code>.wmcaddon</code> only describes what the add-on consists of. The installer is always the same one, so adding, updating and removing works the same way for all of them.</p>
+<p>Media Center add-ins usually come as an MSI that copies a library to the global assembly cache and runs <code>RegisterMCEApp.exe</code>. Each one does it a little differently, and many leave things behind. A <code>.wmcaddin</code> only describes what the add-in consists of. The installer is always the same one, so adding, updating and removing works the same way for all of them.</p>
 <h2 id="the-file">The file <a class="anchor" href="#the-file" aria-label="Link to The file">#</a></h2>
 <p>A short text header, an empty line, and then a zip file.</p>
-<div class="code"><span class="lang">text</span><pre tabindex="0"><code>WMCADDON 1
+<div class="code"><span class="lang">text</span><pre tabindex="0"><code>WMCADDIN 1
 key: &lt;RSA modulus, Base64&gt;
 signature: &lt;signature, Base64&gt;
 
@@ -38,20 +38,20 @@ signature: &lt;signature, Base64&gt;
 <tr><td>Files</td><td>2,000</td></tr>
 </tbody></table></div>
 <h3 id="signature">Signature <a class="anchor" href="#signature" aria-label="Link to Signature">#</a></h3>
-<p>RSA with PKCS #1 v1.5 and SHA-256, over the bytes <code>WMCADDON 1\n</code> followed by the zip. The key has at least 2,048 bits, and its exponent is always 65537, so only the modulus is in the file.</p>
+<p>RSA with PKCS #1 v1.5 and SHA-256, over the bytes <code>WMCADDIN 1\n</code> followed by the zip. The key has at least 2,048 bits, and its exponent is always 65537, so only the modulus is in the file.</p>
 <p>A valid signature says that the package is unchanged and who signed it. <strong>It doesn’t say that you can trust them:</strong> compare the key with the one you know. If an update is signed with another key than the version it replaces, the installer says so, and with <code>/quiet</code> it refuses.</p>
 <p>To compare keys by eye, show the first 20 hexadecimal digits of the SHA-256 of the modulus, in groups of four: <code>3F2A-91C0-77DE-04B8-A6E1</code>.</p>
 <h2 id="inside-the-zip">Inside the zip <a class="anchor" href="#inside-the-zip" aria-label="Link to Inside the zip">#</a></h2>
 <div class="table"><table><thead><tr><th scope="col">Path</th><th scope="col"></th></tr></thead><tbody>
-<tr><td><code>addon.xml</code></td><td>The manifest. Always the first entry</td></tr>
+<tr><td><code>addin.xml</code></td><td>The manifest. Always the first entry</td></tr>
 <tr><td><code>lib/</code></td><td>Libraries, for the global assembly cache</td></tr>
 <tr><td><code>register/</code></td><td>Registration files for Media Center</td></tr>
-<tr><td><code>files/</code></td><td>Anything else the add-on needs, folders allowed</td></tr>
+<tr><td><code>files/</code></td><td>Anything else the add-in needs, folders allowed</td></tr>
 <tr><td><code>data/</code></td><td>Starting versions of files that will change</td></tr>
 </tbody></table></div>
 <p>A package is refused if it has a file the manifest doesn’t mention, lacks one it does mention, has the same name twice (upper and lower case count as the same), or has a path that is absolute or contains <code>..</code> or <code>:</code>. Names use letters, digits, spaces and <code>. _ ( ) -</code>, at most 100 characters, and paths at most 180.</p>
-<h2 id="addon-xml">addon.xml <a class="anchor" href="#addon-xml" aria-label="Link to addon.xml">#</a></h2>
-<div class="code"><span class="lang">xml</span><pre tabindex="0"><code>&lt;addon format=&quot;1&quot; id=&quot;example-radio&quot; version=&quot;1.2.0&quot;&gt;
+<h2 id="addin-xml">addin.xml <a class="anchor" href="#addin-xml" aria-label="Link to addin.xml">#</a></h2>
+<div class="code"><span class="lang">xml</span><pre tabindex="0"><code>&lt;addin format=&quot;1&quot; id=&quot;example-radio&quot; version=&quot;1.2.0&quot;&gt;
   &lt;name&gt;Example Radio&lt;/name&gt;
   &lt;publisher&gt;Example Project&lt;/publisher&gt;
   &lt;description&gt;Internet radio with presets.&lt;/description&gt;
@@ -75,26 +75,26 @@ signature: &lt;signature, Base64&gt;
     &lt;option value=&quot;high&quot;&gt;High&lt;/option&gt;
     &lt;option value=&quot;low&quot;&gt;Low, for slow connections&lt;/option&gt;
   &lt;/setting&gt;
-&lt;/addon&gt;</code></pre></div>
+&lt;/addin&gt;</code></pre></div>
 <div class="table"><table><thead><tr><th scope="col">Element</th><th scope="col">Needed</th><th scope="col"></th></tr></thead><tbody>
-<tr><td><code>addon</code></td><td>Yes</td><td><code>format</code> is 1. <code>id</code>: lower case letters, digits and hyphens, at most 40, and not <code>wmc-central</code>. <code>version</code>: three numbers</td></tr>
+<tr><td><code>addin</code></td><td>Yes</td><td><code>format</code> is 1. <code>id</code>: lower case letters, digits and hyphens, at most 40, and not <code>wmc-central</code>. <code>version</code>: three numbers</td></tr>
 <tr><td><code>name</code>, <code>publisher</code></td><td>Yes</td><td>At most 60 characters. The name is also used for files, so it has the same rules as they do</td></tr>
 <tr><td><code>description</code></td><td></td><td>At most 500 characters</td></tr>
 <tr><td><code>icon</code></td><td></td><td>PNG, 256×256, in <code>files/</code></td></tr>
 <tr><td><code>requires</code></td><td></td><td><code>mediaCenter</code>: 6.1 (Windows 7, and the default), 6.2, 6.3 or 6.4</td></tr>
-<tr><td><code>library</code></td><td></td><td>A strong-named .NET 3.5 library</td></tr>
+<tr><td><code>library</code></td><td></td><td>A strong-named .NET 3.5 library. The file has the library’s own name, plus <code>.dll</code></td></tr>
 <tr><td><code>register</code></td><td>At least one</td><td>A registration file</td></tr>
 <tr><td><code>file</code></td><td></td><td>A file in <code>files/</code></td></tr>
 <tr><td><code>data</code></td><td></td><td>A folder in <code>C:\ProgramData</code>, see below</td></tr>
 <tr><td><code>setting</code></td><td></td><td>Something to ask the user</td></tr>
 </tbody></table></div>
 <p>An element or attribute that isn’t in this list is an error, not something to skip: half an installation is worse than none.</p>
-<p><strong>There’s deliberately no way to run a program</strong>, install a service or change the registry. An add-on that needs that isn’t suited to this format.</p>
+<p><strong>There’s deliberately no way to run a program</strong>, install a service or change the registry. An add-in that needs that isn’t suited to this format.</p>
 <h3 id="data">Data <a class="anchor" href="#data" aria-label="Link to Data">#</a></h3>
 <p>Files here belong to the user. They’re created on the first installation and an update leaves them alone.</p>
 <div class="table"><table><thead><tr><th scope="col"></th><th scope="col"></th></tr></thead><tbody>
 <tr><td><code>file name=</code></td><td>A file in the data folder</td></tr>
-<tr><td><code>from=</code></td><td>What it starts as. Without it, the file is only mentioned so that it can be removed later</td></tr>
+<tr><td><code>from=</code></td><td>What it starts as. Without it, the file starts empty</td></tr>
 <tr><td><code>write=&quot;users&quot;</code></td><td>Ordinary users may change it. That includes the accounts of extenders</td></tr>
 <tr><td><code>picture resource=</code></td><td>Copied out of <strong>this PC’s</strong> <code>ehres.dll</code>, so that nobody has to pass on Microsoft’s pictures</td></tr>
 </tbody></table></div>
@@ -106,7 +106,7 @@ signature: &lt;signature, Base64&gt;
 <tr><td><code>yesno</code></td><td><code>true</code> or <code>false</code></td></tr>
 <tr><td><code>choice</code></td><td>One of the <code>option</code> values</td></tr>
 </tbody></table></div>
-<p>There is no type for passwords, on purpose: the file is readable. Let the add-on ask for them itself.</p>
+<p>There is no type for passwords, on purpose: the file is readable. Let the add-in ask for them itself.</p>
 <h2 id="registration-files">Registration files <a class="anchor" href="#registration-files" aria-label="Link to Registration files">#</a></h2>
 <p>The usual Media Center format, as for <code>RegisterMCEApp.exe</code>, with placeholders that the installer fills in:</p>
 <div class="table"><table><thead><tr><th scope="col">Placeholder</th><th scope="col">Becomes</th></tr></thead><tbody>
@@ -126,27 +126,29 @@ signature: &lt;signature, Base64&gt;
 <h2 id="what-installing-does">What installing does <a class="anchor" href="#what-installing-does" aria-label="Link to What installing does">#</a></h2>
 <div class="table"><table><thead><tr><th scope="col">Where</th><th scope="col">What</th></tr></thead><tbody>
 <tr><td>Global assembly cache</td><td>The libraries</td></tr>
-<tr><td><code>C:\Program Files\Media Center Add-ons\&lt;id&gt;\</code></td><td><code>lib</code>, <code>register</code> and <code>files</code>, and the package itself as <code>installed.wmcaddon</code></td></tr>
+<tr><td><code>C:\Program Files\Media Center Add-ins\&lt;id&gt;\</code></td><td><code>lib</code>, <code>register</code> and <code>files</code>, and the package itself as <code>installed.wmcaddin</code></td></tr>
 <tr><td><code>C:\ProgramData\&lt;data folder&gt;\</code></td><td>The data</td></tr>
-<tr><td>Programs and Features</td><td>An entry called <code>WmcAddOn-&lt;id&gt;</code></td></tr>
+<tr><td>Programs and Features</td><td>An entry called <code>WmcAddIn-&lt;id&gt;</code></td></tr>
 </tbody></table></div>
-<ul><li><code>installed.wmcaddon</code> is the only record. Everything needed to remove the add-on is in it.</li><li>The version before stays as <code>previous.wmcaddon</code>. If an update fails, the installer goes back to it.</li><li>An older version than the installed one is refused: remove the newer one first.</li><li>Another add-on with the same library, ids or data folder is refused too.</li><li>Media Center has to be closed in every session, extenders included. Recording goes on without it.</li><li>Removing leaves the data unless the user chooses otherwise.</li><li>The installer needs administrator rights and .NET Framework 4.8.</li><li>Only one installation runs at a time, guarded by the mutex <code>Global\WmcAddOns</code>.</li></ul>
+<ul><li><code>installed.wmcaddin</code> is the only record. Everything needed to remove the add-in is in it.</li><li>The version before stays as <code>previous.wmcaddin</code>. If an update fails, the installer goes back to it.</li><li>An older version than the installed one is refused: remove the newer one first.</li><li>Another add-in with the same library, ids or data folder is refused too.</li><li>Media Center has to be closed in every session, extenders included. Recording goes on without it.</li><li>Removing leaves the data unless the user chooses otherwise.</li><li>The installer needs administrator rights and .NET Framework 4.8.</li><li>Only one installation runs at a time, guarded by the mutex <code>Global\WmcAddIns</code>.</li></ul>
 <h2 id="as-an-installer">As an installer <a class="anchor" href="#as-an-installer" aria-label="Link to As an installer">#</a></h2>
-<p>For people without a tool that reads packages, <code>wmcaddon setup</code> adds the package to the end of a ready-made setup program:</p>
+<p>For people without a tool that reads packages, <code>wmcaddin setup</code> adds the package to the end of a ready-made setup program:</p>
 <div class="table"><table><thead><tr><th scope="col">Part</th><th scope="col"></th></tr></thead><tbody>
 <tr><td>Setup program</td><td></td></tr>
 <tr><td>Package</td><td>Exactly as it was, so the signature still holds</td></tr>
 <tr><td>Suggested answers</td><td>XML: <code>&lt;answers&gt;&lt;set id=&quot;server&quot;&gt;http://radio.example&lt;/set&gt;&lt;/answers&gt;</code></td></tr>
 <tr><td>Length of the package</td><td>8 bytes, little-endian</td></tr>
 <tr><td>Length of the answers</td><td>8 bytes, little-endian</td></tr>
-<tr><td>Mark</td><td><code>WMCADDON-SETUP-1</code>, 16 bytes</td></tr>
+<tr><td>Mark</td><td><code>WMCADDIN-SETUP-1</code>, 16 bytes</td></tr>
 </tbody></table></div>
-<p>Read it from the end: the mark, the lengths, then the parts. The answers aren’t covered by the signature, so treat them as suggestions and check them like anything a user types.</p>
+<p><code>wmcaddin zip</code> makes the other kind: a zip with the plain setup program and the <code>.wmcaddin</code> beside it. <code>Setup.exe</code> installs the package in its own folder, and asks which one if there are several.</p>
+<p>To read a combined installer, start from the end: the mark, the lengths, then the parts. The answers aren’t covered by the signature, so treat them as suggestions and check them like anything a user types.</p>
 <div class="table"><table><thead><tr><th scope="col">Switch</th><th scope="col"></th></tr></thead><tbody>
 <tr><td><code>/quiet</code></td><td>No window</td></tr>
 <tr><td><code>/set id=value</code></td><td>Answer a setting</td></tr>
 <tr><td><code>/log file</code></td><td>Write a log</td></tr>
-<tr><td><code>/uninstall</code></td><td>Remove, and keep the settings</td></tr>
+<tr><td><code>/package file</code></td><td>Only for the plain setup program: install this package instead of the one beside it</td></tr>
+<tr><td><code>/uninstall</code></td><td>Remove, and keep the settings. The plain setup program needs the id after it: <code>/uninstall example-radio</code></td></tr>
 <tr><td><code>/settings</code></td><td>With <code>/uninstall</code>: remove the settings too</td></tr>
 </tbody></table></div>
 <div class="table"><table><thead><tr><th scope="col">Exit code</th><th scope="col"></th></tr></thead><tbody>
@@ -156,11 +158,11 @@ signature: &lt;signature, Base64&gt;
 <tr><td>3</td><td>Not possible on this PC</td></tr>
 </tbody></table></div>
 <h2 id="making-the-same-file-twice">Making the same file twice <a class="anchor" href="#making-the-same-file-twice" aria-label="Link to Making the same file twice">#</a></h2>
-<p>The same input should give the same package, so that others can check a build: <code>addon.xml</code> first, the rest sorted by name (ordinal), and every date set to 1 January 2000, 00:00.</p>
+<p>The same input should give the same package, so that others can check a build: <code>addin.xml</code> first, the rest sorted by name (ordinal), and every date set to 1 January 2000, 00:00.</p>
 <nav class="pager" aria-label="Previous and next"><a href="../open/ssldcmd.html"><span>Previous</span>SSLDCMD channel</a><a class="next" href="../differences.html"><span>Next</span>Differences and open questions</a></nav>
 <footer><a href="../about.html">Sources and licence</a><br>A community reference, not affiliated with or endorsed by Microsoft. Windows, Windows Media Center and Xbox are trademarks of Microsoft Corporation.</footer>
 </main>
-<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="d2"><a href="#the-file">The file</a></li><li class="d3"><a href="#signature">Signature</a></li><li class="d2"><a href="#inside-the-zip">Inside the zip</a></li><li class="d2"><a href="#addon-xml">addon.xml</a></li><li class="d3"><a href="#data">Data</a></li><li class="d3"><a href="#settings">Settings</a></li><li class="d2"><a href="#registration-files">Registration files</a></li><li class="d2"><a href="#what-installing-does">What installing does</a></li><li class="d2"><a href="#as-an-installer">As an installer</a></li><li class="d2"><a href="#making-the-same-file-twice">Making the same file twice</a></li></ul></nav>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="d2"><a href="#the-file">The file</a></li><li class="d3"><a href="#signature">Signature</a></li><li class="d2"><a href="#inside-the-zip">Inside the zip</a></li><li class="d2"><a href="#addin-xml">addin.xml</a></li><li class="d3"><a href="#data">Data</a></li><li class="d3"><a href="#settings">Settings</a></li><li class="d2"><a href="#registration-files">Registration files</a></li><li class="d2"><a href="#what-installing-does">What installing does</a></li><li class="d2"><a href="#as-an-installer">As an installer</a></li><li class="d2"><a href="#making-the-same-file-twice">Making the same file twice</a></li></ul></nav>
 </div>
 <script src="../assets/search-index.js" defer></script>
 <script src="../assets/site.js" defer></script>
