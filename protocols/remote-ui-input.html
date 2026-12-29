@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mouse and touch in the remote interface – Media Center Open Specs</title>
+<meta name="description" content="With MS-RRSP2 the host ignores the RDP mouse. The extender finds the item under the pointer itself and reports it on the splash channel, with messages no document describes.">
+<meta property="og:title" content="Mouse and touch in the remote interface">
+<meta property="og:description" content="With MS-RRSP2 the host ignores the RDP mouse. The extender finds the item under the pointer itself and reports it on the splash channel, with messages no document describes.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23050a16' stroke='%2338b6ff' stroke-width='2'/%3E%3Cpath d='M11 10.500h10M11 16h10M11 21.500h6' stroke='%236ee0ff' stroke-width='2.400' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button><a class="brand" href="../index.html"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="#38b6ff" stroke-width="2"/><path d="M11 10.500h10M11 16h10M11 21.500h6" stroke="#6ee0ff" stroke-width="2.200" stroke-linecap="round"/></svg><span>Media Center Open Specs</span></a>
+<div class="search"><input id="search" type="search" placeholder="Search the specs" aria-label="Search the specs" autocomplete="off"><kbd>/</kbd><div id="results" hidden></div></div></header>
+<div class="layout">
+<nav id="nav" aria-label="Pages"><div class="group"><h2>Start</h2><ul><li><a href="../index.html">Home</a></li></ul></div><div class="group"><h2>Reference</h2><ul><li><a href="../keybinds.html">Key bindings</a></li><li><a href="../reference/command-codes.html">Command codes and API values</a></li></ul></div><div class="group"><h2>Extender protocols</h2><ul><li><a href="../protocols/index.html">Overview</a></li><li><a href="../protocols/ms-dslr.html">MS-DSLR: remoting</a></li><li><a href="../protocols/ms-dsmn.html">MS-DSMN: session</a></li><li><a href="../protocols/ms-dspa.html">MS-DSPA: properties</a></li><li><a href="../protocols/ms-dmct.html">MS-DMCT: media control</a></li><li><a href="../protocols/ms-dtag.html">MS-DTAG: pairing</a></li><li><a href="../protocols/ms-rxad.html">MS-RXAD: advertisement</a></li><li><a href="../protocols/ms-rrsp2.html">MS-RRSP2: rendering</a></li><li><a href="../protocols/remote-ui-input.html" aria-current="page">Mouse and touch</a></li><li><a href="../protocols/fast-path.html">Fast-path video (0x0D)</a></li><li><a href="../protocols/pairing-windows-11.html">Pairing on Windows 11</a></li></ul></div><div class="group"><h2>Media streaming</h2><ul><li><a href="../media/rtsp.html">The RTSP session</a></li><li><a href="../media/formats.html">Formats and SDP</a></li><li><a href="../media/rtp.html">RTP packets and feedback</a></li></ul></div><div class="group"><h2>Open specs</h2><ul><li><a href="../open/ssldcmd.html">SSLDCMD channel</a></li><li><a href="../open/wmcaddin.html">.wmcaddin packages</a></li></ul></div><div class="group"><h2>About</h2><ul><li><a href="../differences.html">Differences and open questions</a></li><li><a href="../about.html">Sources and licence</a></li></ul></div></nav>
+<main id="main">
+<h1>Mouse and touch in the remote interface</h1>
+<p class="lead">With MS-RRSP2 the host ignores the RDP mouse. The extender finds the item under the pointer itself and reports it on the splash channel, with messages no document describes.</p>
+
+<p>None of this is in Microsoft’s documents. It works against Windows 7 hosts: hovering, left clicks, the wheel, the mouse toolbars and finger scrolling have all been used in real sessions <span class="badge b-obs" title="Seen on the wire or in a running system by SoftSled2">Observed</span>. The right and middle buttons are sent the same way, but nobody has confirmed them yet. Field names come from Media Center’s own assemblies <span class="badge b-meta" title="Read from the type information in Media Center’s own assemblies">Metadata</span>.</p>
+<p>It only concerns <a href="../protocols/ms-rrsp2.html">MS-RRSP2</a> sessions. In GDI mode the ordinary RDP mouse works. Keys and remote buttons go over RDP in both modes.</p>
+<aside class="callout c-note"><p>Nothing has to be installed on the host, and there’s no capability to report. We’ve only sent these messages from SoftSled, but nothing in them depends on it.</p></aside>
+<h2 id="how-it-works">How it works <a class="anchor" href="#how-it-works" aria-label="Link to How it works">#</a></h2>
+<ol><li>The extender has the whole tree of visuals, so it does the hit test: which item is under the pointer, and where in that item.</li><li>It sends an <code>OnInput</code> message to the host’s <em>input router</em>, naming the item by its object handle.</li><li>Media Center treats it as its own mouse: hover, focus, clicks, scrolling.</li></ol>
+<p>The difficulty is the address. Media Center draws over the network, but its own input router is on a second connection that never leaves the host. The extender doesn’t see it being created, so it has to know its number. An add-in runs in a process of its own, and does announce its router.</p>
+<h2 id="which-item-is-hit">Which item is hit <a class="anchor" href="#which-item-is-hit" aria-label="Link to Which item is hit">#</a></h2>
+<p>The low bits of a visual’s data bits (<code>Visual_ChangeDataBits</code>) say what it does for the mouse, and the next group says the same for touch. <span class="badge b-meta" title="Read from the type information in Media Center’s own assemblies">Metadata</span></p>
+<div class="table"><table><thead><tr><th scope="col">Mouse</th><th scope="col">Touch</th><th scope="col">Name</th><th scope="col"></th></tr></thead><tbody>
+<tr><td><code>0x01</code></td><td><code>0x10</code></td><td>Traversable</td><td>Look at this visual and its children. Without it, skip the whole branch</td></tr>
+<tr><td><code>0x02</code></td><td><code>0x20</code></td><td>Hittable</td><td>The visual itself can be hit</td></tr>
+<tr><td><code>0x04</code></td><td><code>0x40</code></td><td>Returnable</td><td>This is an item to report</td></tr>
+</tbody></table></div>
+<p>To do the same search as Media Center’s own renderer <span class="badge b-obs" title="Seen on the wire or in a running system by SoftSled2">Observed</span>:</p>
+<ul><li>Start at the root and look at the children first, last child first, because that one is drawn on top.</li><li>A visual is hit if it’s hittable and the point is inside its size. Then climb from there to the nearest <em>returnable</em> visual, itself included. That is the item to report.</li><li>Children can stick out of their parent and still be hit. Don’t clip to the parent: on the home menu, the tiles to the left of the selected one are outside theirs.</li><li>Ignore opacity. Media Center clears the bits of what can’t be used.</li></ul>
+<p>Touch bits don’t promise that something scrolls. The page titles at the top of an information window have them, and don’t move.</p>
+<h2 id="where-to-send-it">Where to send it <a class="anchor" href="#where-to-send-it" aria-label="Link to Where to send it">#</a></h2>
+<p>Everything goes in a <a href="../protocols/ms-rrsp2.html#framing">buffer</a> of its own, with <code>nFlags</code> 0. The buffer’s header is big-endian as always. The contents are not, for Media Center itself: that connection is local to the host, so it uses the host’s own byte order.</p>
+<div class="table"><table><thead><tr><th scope="col"></th><th scope="col">Media Center</th><th scope="col">An add-in</th></tr></thead><tbody>
+<tr><td><code>idContextSrc</code></td><td><code>idContextRender</code> + 1, so usually 3</td><td><code>idContextRender</code>, usually 2</td></tr>
+<tr><td><code>idContextDest</code></td><td><code>idContextApplication</code>, usually 1</td><td><code>ctxic</code> from its router’s <code>Create</code></td></tr>
+<tr><td>Callback</td><td>4</td><td><code>objic</code> from its router’s <code>Create</code></td></tr>
+<tr><td>Input router</td><td><code>0x0100001E</code></td><td>The router’s own handle</td></tr>
+<tr><td>Contents</td><td><strong>Little-endian</strong></td><td>Big-endian</td></tr>
+</tbody></table></div>
+<p>The host picks the connection by <code>idContextSrc</code>. A wrong router isn’t an error: the message is silently ignored.</p>
+<aside class="callout c-warn"><p>The numbers for Media Center are fixed only because it always creates its objects in the same order. We worked them out from the Windows 7 assemblies and confirmed them against a Windows 7 host. The Windows 8.1 assembly gives the same ones, but we haven’t tried such a host.</p></aside>
+<h3 id="add-ins">Add-ins <a class="anchor" href="#add-ins" aria-label="Link to Add-ins">#</a></h3>
+<p>An add-in creates an object of class <code>Splash::Desktop::InputRouter</code>, which the extender does see. After the usual 12 bytes, its messages have:</p>
+<div class="table"><table><thead><tr><th scope="col">Id</th><th scope="col">Message</th><th scope="col">Fields</th></tr></thead><tbody>
+<tr><td>0</td><td><code>UnRegisterWithInputSource</code></td><td>None</td></tr>
+<tr><td>1</td><td><code>RegisterWithInputSource</code></td><td><code>idGroup</code> u32, <code>idSource</code> u32</td></tr>
+<tr><td>2</td><td><code>Create</code></td><td><code>objic</code> u32, <code>ctxic</code> u32</td></tr>
+</tbody></table></div>
+<p><code>idGroup</code> is the group whose items belong to the add-in. An item’s group is in its handle, above the lowest <code>cItemsPerGroupBits</code> bits and <code>cGroupBits</code> wide (both from the <a href="../protocols/ms-rrsp2.html#handshake">handshake</a>). So for every item that is hit: if its group belongs to a registered router, send to that router, and otherwise to Media Center.</p>
+<p>Sending an add-in’s items to Media Center’s router does nothing useful <span class="badge b-obs" title="Seen on the wire or in a running system by SoftSled2">Observed</span>. When the pointer goes from one to the other, send the one it left a <em>leave</em> message, or its item stays highlighted.</p>
+<h2 id="oninput">OnInput <a class="anchor" href="#oninput" aria-label="Link to OnInput">#</a></h2>
+<p>Message 0 of the input callback. 20 bytes, followed by the event:</p>
+<div class="table"><table><thead><tr><th scope="col">Offset</th><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody>
+<tr><td>0</td><td><code>_size</code></td><td>20 and the event</td></tr>
+<tr><td>4</td><td><code>_msgid</code></td><td>0</td></tr>
+<tr><td>8</td><td><code>_idObjectSubject</code></td><td>The callback, 4 for Media Center</td></tr>
+<tr><td>12</td><td>Target</td><td>The input router</td></tr>
+<tr><td>16</td><td>Event</td><td><code>BLOBREF</code>, the event’s size and offset (20)</td></tr>
+</tbody></table></div>
+<aside class="callout c-warn"><p>In a little-endian message the <code>BLOBREF</code> is swapped as <strong>one 32-bit number</strong>, with the size in the upper half. So the offset comes first: 68 bytes at offset 20 is <code>14 00 44 00</code>.</p></aside>
+<p><code>ownerMessage</code>, at offset 16 of the event, says what kind it is: 1 keyboard, 2 HID command, 3 application command, 4 mouse, 5 gesture, 6 gesture hint <span class="badge b-meta" title="Read from the type information in Media Center’s own assemblies">Metadata</span>. We only use 4 and 5.</p>
+<h3 id="mouse-event">Mouse event <a class="anchor" href="#mouse-event" aria-label="Link to Mouse event">#</a></h3>
+<p>68 bytes, the last two of which are padding:</p>
+<div class="table"><table><thead><tr><th scope="col">Offset</th><th scope="col">Field</th><th scope="col">Type</th><th scope="col"></th></tr></thead><tbody>
+<tr><td>0</td><td><code>cbSize</code></td><td>u32</td><td>68</td></tr>
+<tr><td>4</td><td><code>nMsg</code></td><td>i32</td><td>0</td></tr>
+<tr><td>8</td><td><code>idObjectSubject</code></td><td>u32</td><td>0</td></tr>
+<tr><td>12</td><td><code>ownerCookie</code></td><td>u32</td><td>0</td></tr>
+<tr><td>16</td><td><code>ownerMessage</code></td><td>u32</td><td>4: mouse</td></tr>
+<tr><td>20</td><td><code>uMessage</code></td><td>u32</td><td>See below</td></tr>
+<tr><td>24</td><td><code>dwSubject</code></td><td>u32</td><td>Item that gets the event, or 0</td></tr>
+<tr><td>28</td><td><code>ptPosition</code></td><td>2 × i32</td><td>Pointer in that item’s own pixels</td></tr>
+<tr><td>36</td><td><code>dwNatural</code></td><td>u32</td><td>Item really under the pointer</td></tr>
+<tr><td>40</td><td><code>ptNatural</code></td><td>2 × i32</td><td>Pointer in that item’s own pixels</td></tr>
+<tr><td>48</td><td><code>ptPhysical</code></td><td>2 × i32</td><td>Pointer on the screen</td></tr>
+<tr><td>56</td><td><code>nModifiers</code></td><td>u32</td><td>Send 0</td></tr>
+<tr><td>60</td><td><code>bButton</code></td><td>u32</td><td>1 left, 2 right, 4 middle. 0 for the rest</td></tr>
+<tr><td>64</td><td><code>wheelDelta</code></td><td>i16</td><td>120 for each notch, positive is up</td></tr>
+</tbody></table></div>
+<p><code>uMessage</code> is the Windows message number:</p>
+<div class="table"><table><thead><tr><th scope="col">Value</th><th scope="col">Message</th><th scope="col">Value</th><th scope="col">Message</th></tr></thead><tbody>
+<tr><td><code>0x200</code></td><td>Move</td><td><code>0x207</code></td><td>Middle button down</td></tr>
+<tr><td><code>0x201</code></td><td>Left button down</td><td><code>0x208</code></td><td>Middle button up</td></tr>
+<tr><td><code>0x202</code></td><td>Left button up</td><td><code>0x20A</code></td><td>Wheel</td></tr>
+<tr><td><code>0x204</code></td><td>Right button down</td><td><code>0x2A3</code></td><td>Leave: nothing is under the pointer</td></tr>
+<tr><td><code>0x205</code></td><td>Right button up</td><td></td><td></td></tr>
+</tbody></table></div>
+<aside class="callout c-warn"><p>Never put a held button (<code>0x10</code>, <code>0x20</code>, <code>0x40</code>) in <code>nModifiers</code>. Media Center then tries to capture the mouse with a window that doesn’t know the extender’s items, and <strong>the shell crashes</strong> some seconds later: “Shell exited unexpectedly”. <span class="badge b-obs" title="Seen on the wire or in a running system by SoftSled2">Observed</span></p></aside>
+<p>So the extender does the capturing. While a button is down, <code>dwSubject</code> stays the item it went down on, and <code>dwNatural</code> follows the pointer. That’s how Media Center knows whether the button was released on the same item.</p>
+<h3 id="example">Example <a class="anchor" href="#example" aria-label="Link to Example">#</a></h3>
+<p>The pointer moves over item <code>0x0100017B</code>, at 155, 20 in that item and at 400, 300 on the screen. With the command and buffer header, 112 bytes:</p>
+<div class="code"><span class="lang">hex</span><pre tabindex="0"><code>00 00 00 01 00 00 00 03 00 00 00 01 00 00 00 00
+00 00 00 00 00 00 00 58
+58 00 00 00 00 00 00 00 04 00 00 00 1E 00 00 01
+14 00 44 00
+44 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+04 00 00 00 00 02 00 00 7B 01 00 01 9B 00 00 00
+14 00 00 00 7B 01 00 01 9B 00 00 00 14 00 00 00
+90 01 00 00 2C 01 00 00 00 00 00 00 00 00 00 00
+00 00 00 00</code></pre></div>
+<h2 id="the-mouse-toolbars">The mouse toolbars <a class="anchor" href="#the-mouse-toolbars" aria-label="Link to The mouse toolbars">#</a></h2>
+<p>Media Center shows its Back and Home buttons, the clock and the playback controls while the mouse is in use. Its window normally notices that by itself, but it doesn’t see this mouse. So send it <code>OnMouseIdle</code>, message 9 of the window’s callback, to the same contexts and in the same byte order as for Media Center above:</p>
+<div class="table"><table><thead><tr><th scope="col">Offset</th><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody>
+<tr><td>0</td><td><code>_size</code></td><td>20</td></tr>
+<tr><td>4</td><td><code>_msgid</code></td><td>9</td></tr>
+<tr><td>8</td><td><code>_idObjectSubject</code></td><td>5, the window’s callback</td></tr>
+<tr><td>12</td><td>Target</td><td><code>0x0100001D</code>, the window</td></tr>
+<tr><td>16</td><td><code>fNewIdle</code></td><td>0 in use: show them. 1 idle: hide them</td></tr>
+</tbody></table></div>
+<p>Media Center’s own rule is more than 2 pixels of movement for in use, and 5 seconds without for idle. A key press can make it idle too, so repeat the 0 about once a second while the mouse keeps moving.</p>
+<h2 id="touch">Touch <a class="anchor" href="#touch" aria-label="Link to Touch">#</a></h2>
+<p>Media Center has touch support for Windows 7, and it works through the same input router. The galleries, the guide, cast lists, long texts and the home menu then follow the finger, coast after a flick and bounce at the end.</p>
+<p>Hit test with the touch bits, and send <code>OnInput</code> with this event of 52 bytes:</p>
+<div class="table"><table><thead><tr><th scope="col">Offset</th><th scope="col">Field</th><th scope="col">Type</th><th scope="col"></th></tr></thead><tbody>
+<tr><td>0</td><td><code>cbSize</code></td><td>u32</td><td>52</td></tr>
+<tr><td>4</td><td><code>nMsg</code></td><td>i32</td><td>0</td></tr>
+<tr><td>8</td><td><code>idObjectSubject</code></td><td>u32</td><td>0</td></tr>
+<tr><td>12</td><td><code>ownerCookie</code></td><td>u32</td><td>0</td></tr>
+<tr><td>16</td><td><code>ownerMessage</code></td><td>u32</td><td>5: gesture</td></tr>
+<tr><td>20</td><td><code>dwSubject</code></td><td>u32</td><td>Item touched. The same for the whole gesture</td></tr>
+<tr><td>24</td><td><code>nType</code></td><td>i32</td><td>1 start, 2 end, 4 pan</td></tr>
+<tr><td>28</td><td><code>nFlags</code></td><td>i32</td><td>1 begin, 2 end, 4 inertia</td></tr>
+<tr><td>32</td><td><code>nSequenceId</code></td><td>u32</td><td>One number for the whole gesture, another for the next</td></tr>
+<tr><td>36</td><td><code>ptWindow</code></td><td>2 × i32</td><td>Finger, in pixels of the root visual</td></tr>
+<tr><td>44</td><td><code>ptClient</code></td><td>2 × i32</td><td>Finger, in the item’s own pixels</td></tr>
+</tbody></table></div>
+<p>A drag is:</p>
+<div class="table"><table><thead><tr><th scope="col">Step</th><th scope="col"><code>nType</code></th><th scope="col"><code>nFlags</code></th><th scope="col"><code>ptWindow</code></th></tr></thead><tbody>
+<tr><td>Finger down</td><td>1 start</td><td>0</td><td>Where it is</td></tr>
+<tr><td>Drag begins</td><td>4 pan</td><td>1 begin</td><td>Where it is</td></tr>
+<tr><td>Each movement</td><td>4 pan</td><td>0</td><td>Where it is</td></tr>
+<tr><td>Finger up</td><td>4 pan</td><td>2 end, or 6 after a flick</td><td>Where it is, or for a flick the <strong>speed</strong> in pixels a second</td></tr>
+<tr><td>Done</td><td>2 end</td><td>0</td><td>Where it was</td></tr>
+</tbody></table></div>
+<ul><li>Without the pan with <em>begin</em>, Media Center drops the others.</li><li>After a flick, Media Center does the coasting. Send nothing more. A new start and end stops it, for when someone puts a finger on a moving list.</li><li>Send a tap as a mouse click: move, button down, button up, leave. Without the <em>leave</em> Media Center thinks the pointer is still there, and keeps scrolling if that’s a scroll arrow.</li><li>Many movements a second aren’t needed. SoftSled sends one every 30 ms at most.</li></ul>
+<aside class="callout c-warn"><p>In a <strong>big-endian</strong> message, for an add-in, leave the four numbers of <code>ptWindow</code> and <code>ptClient</code> little-endian for start and end. Media Center forgets to swap them there. For pan they are big-endian like everything else. We checked this by giving messages to Windows 7’s own library, not yet with an add-in that scrolls.</p></aside>
+<p>The assemblies name more types: 3 zoom, 5 rotate, 6 two-finger tap, 7 press and tap <span class="badge b-meta" title="Read from the type information in Media Center’s own assemblies">Metadata</span>. We haven’t tried those.</p>
+<h3 id="when-nothing-scrolls">When nothing scrolls <a class="anchor" href="#when-nothing-scrolls" aria-label="Link to When nothing scrolls">#</a></h3>
+<p>Some items with touch bits don’t scroll, or only in one direction, and no answer says so. The extender can tell by watching whether the item, something in it or something around it changes position. SoftSled waits 600 ms, then sends arrow keys instead and remembers it for that item and direction.</p>
+<p>Lists in an add-in only scroll by touch if the add-in asks for it, with <code>GesturePanEnabled=&quot;true&quot;</code> on the <code>ScrollingHandler</code> <span class="badge b-meta" title="Read from the type information in Media Center’s own assemblies">Metadata</span>.</p>
+<nav class="pager" aria-label="Previous and next"><a href="../protocols/ms-rrsp2.html"><span>Previous</span>MS-RRSP2: rendering</a><a class="next" href="../protocols/fast-path.html"><span>Next</span>Fast-path video (0x0D)</a></nav>
+<footer><a href="../about.html">Sources and licence</a><br>A community reference, not affiliated with or endorsed by Microsoft. Windows, Windows Media Center and Xbox are trademarks of Microsoft Corporation.</footer>
+</main>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="d2"><a href="#how-it-works">How it works</a></li><li class="d2"><a href="#which-item-is-hit">Which item is hit</a></li><li class="d2"><a href="#where-to-send-it">Where to send it</a></li><li class="d3"><a href="#add-ins">Add-ins</a></li><li class="d2"><a href="#oninput">OnInput</a></li><li class="d3"><a href="#mouse-event">Mouse event</a></li><li class="d3"><a href="#example">Example</a></li><li class="d2"><a href="#the-mouse-toolbars">The mouse toolbars</a></li><li class="d2"><a href="#touch">Touch</a></li><li class="d3"><a href="#when-nothing-scrolls">When nothing scrolls</a></li></ul></nav>
+</div>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

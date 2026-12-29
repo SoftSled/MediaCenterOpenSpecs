@@ -28,6 +28,7 @@ Trust the last column: it’s what a real host does, or what fits.
 - [Function 4 of MS-DSMN](/protocols/ms-dsmn.html#binding-table), which sends the key bindings.
 - [Fast-path update 0x0D](/protocols/fast-path.html), for video, zoom and sounds in GDI mode.
 - [Buffer fullness reports](/media/rtp.html#buffer-fullness-reports), without which the host hardly sends anything.
+- [Mouse and touch](/protocols/remote-ui-input.html) with remote rendering, and the class `InputRouter`.
 - How the [setup key](/protocols/ms-dtag.html#the-setup-key) picks out one extender.
 
 ## Open questions
@@ -57,6 +58,9 @@ Pressing them in Media Center on a PC, with different things on screen, might al
 - What do the two unknown fields in the [buffer fullness report](/media/rtp.html#buffer-fullness-reports) mean?
 - What are the 8 bytes a host sends before the [MS-RRSP2 handshake](/protocols/ms-rrsp2.html#handshake)?
 - What do device message 26 and animation message 25 do in MS-RRSP2?
+- Are the [fixed input addresses](/protocols/remote-ui-input.html#where-to-send-it) the same on Windows Vista, 8 and 8.1 hosts?
+- Why doesn’t Media Center pass input for an [add-in’s items](/protocols/remote-ui-input.html#add-ins) on to the add-in? Its code looks as if it should.
+- Do the zoom, rotate and two-finger [gestures](/protocols/remote-ui-input.html#touch) do anything?
 - Does anything besides `User-Agent` and `PRT` decide whether H.264 is offered?
 
 ### Windows 10 and 11

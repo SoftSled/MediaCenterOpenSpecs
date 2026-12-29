@@ -106,7 +106,11 @@ The handshake and framing are always in network byte order. For the contents of 
 
 `Animation_Stop` and `SetStopCommand` take 0 (stay), 1 (go to the beginning) or 2 (go to the end).
 
-{obs} A Windows 7 host also creates classes that aren’t in the document: `NullDevice`, `InputRouter`, `DesktopManager` and `ParticleSystem`. It sends message 26 to the device, apparently a ping, and message 25 to animations. Ignore what you don’t know, and use `_size` to skip it.
+{obs} A Windows 7 host also creates classes that aren’t in the document: `NullDevice`, `InputRouter`, `DesktopManager` and `ParticleSystem`. It sends message 26 to the device, apparently a ping, and message 25 to animations. Ignore what you don’t know, and use `_size` to skip it. `InputRouter` is the exception if you want a mouse in add-ins: see [Mouse and touch](/protocols/remote-ui-input.html).
+
+## Mouse and touch
+
+{obs} The host ignores the RDP mouse when it renders remotely. The extender has to find the item under the pointer and report it on this channel, with messages that aren’t in the document. The same route gives real finger scrolling. See [Mouse and touch in the remote interface](/protocols/remote-ui-input.html).
 
 ## Speed
 

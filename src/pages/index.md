@@ -26,6 +26,8 @@ order: 1
 | [MS-DMCT](/protocols/ms-dmct.html) | Media control: open, start, pause, position | `avctrl` |
 | [MS-RRSP2](/protocols/ms-rrsp2.html) | Draws the animated Media Center interface on the extender | `splash` |
 
+Media Center’s remote interface can also be used with a [mouse or a finger](/protocols/remote-ui-input.html), which no document mentions.
+
 Trying this with a newer Windows? See [Pairing on Windows 11](/protocols/pairing-windows-11.html).
 
 ## Where the facts come from

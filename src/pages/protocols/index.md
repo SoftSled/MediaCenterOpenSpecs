@@ -83,5 +83,6 @@ The host picks one from the [capabilities](/protocols/ms-dspa.html#device-capabi
 | Capability | `RUI` and `BIG` true, `GDI` false | `GDI` true, `RUI` false |
 | Interface | [MS-RRSP2](/protocols/ms-rrsp2.html): visuals, surfaces and animations the extender draws itself | Ordinary RDP bitmaps |
 | Animation | Full, at the extender’s own frame rate | Limited: 15 frames per second unless [changed](/protocols/ms-dspa.html#frame-rate-with-gdi) |
+| Mouse and touch | The extender does the hit test and [reports the item](/protocols/remote-ui-input.html) | The ordinary RDP mouse. No touch scrolling |
 | Video placement | A video surface in the visual tree | [Fast-path video updates](/protocols/fast-path.html) |
 | Work to build | A lot | Little: most of it comes with an RDP library |

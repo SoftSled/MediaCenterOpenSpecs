@@ -3,7 +3,7 @@ title: Pairing on Windows 11
 nav: Pairing on Windows 11
 desc: What stops an extender from pairing with Media Center on Windows 11, what fixes each step, and why the session itself is still refused.
 section: Extender protocols
-order: 10
+order: 11
 ---
 {obs} SoftSled2 paired completely with Media Center on Windows 11 on 27 December 2026. **The session that should follow doesn’t work:** Windows refuses it with a licensing error, and its licence allows no extender sessions.
 

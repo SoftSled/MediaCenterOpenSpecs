@@ -18,6 +18,7 @@ order: 2
 - The pairing calculation reproduces the authenticators in the example of MS-DTAG §4.
 - The binding table was decoded from a captured message with no bytes left over.
 - The two clocks in the example RTP packet agree.
+- The [mouse and touch](/protocols/remote-ui-input.html) messages were read back correctly by Windows 7’s own library, and then used in real sessions.
 - The RRSP2 table was extracted from the document by a script, and doubtful entries are marked.
 
 Addresses, ids and names in the examples are made up, except in Microsoft’s own example.

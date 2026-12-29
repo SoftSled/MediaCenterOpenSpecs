@@ -3,7 +3,7 @@ title: Fast-path video updates
 nav: Fast-path video (0x0D)
 desc: How the host tells an extender in GDI mode where the video goes and how to zoom it. An RDP fast-path update that isn’t in any document we know.
 section: Extender protocols
-order: 9
+order: 10
 ---
 {obs} With the GDI renderer there’s no visual tree to put the video in. Instead the host sends a fast-path update with code `0x0D`, which standard RDP clients ignore. The host uses it when the extender reports the [capability](/protocols/ms-dspa.html#device-capabilities) `SUP`.
 
